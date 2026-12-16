@@ -1,7 +1,7 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { IonButton, IonChip, IonContent, IonIcon, IonToggle } from '@ionic/angular/standalone';
+import { IonButton, IonContent, IonIcon, IonToggle } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
   busOutline,
@@ -49,7 +49,6 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
     FormsModule,
     RouterLink,
     IonContent,
-    IonChip,
     IonToggle,
     IonIcon,
     IonButton,
@@ -64,9 +63,9 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
     <app-page-header [showBack]="true" backHref="/" />
 
     <ion-content>
-      <div class="flex min-h-full flex-col">
+      <div class="flex min-h-full w-full max-w-full min-w-0 flex-col overflow-x-hidden">
         <main
-          class="mx-auto w-full max-w-[1296px] flex-1 px-4 pt-5"
+          class="mx-auto w-full max-w-[1296px] min-w-0 flex-1 px-4 pt-5"
           [class]="viewMode.isMobileView() ? 'pb-24' : 'px-8 py-7 lg:px-12'"
         >
           <div [class]="viewMode.isDesktopView() ? 'grid grid-cols-[320px_1fr] items-start gap-[22px] xl:grid-cols-[348px_1fr]' : ''">
@@ -201,16 +200,22 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
                     />
                   </div>
 
-                  <div class="flex flex-wrap gap-1.5">
+                  <div class="flex flex-wrap gap-2">
                     @for (period of visiblePeriodOptions(); track period.key) {
-                      <ion-chip
+                      <button
+                        type="button"
                         (click)="selectedPeriod.set(period.key)"
-                        [outline]="selectedPeriod() !== period.key"
-                        [color]="getPeriodChipColor(period.key)"
-                        class="m-0 min-h-[34px] cursor-pointer text-xs font-semibold"
+                        class="inline-flex min-h-[34px] items-center rounded-full border px-3.5 py-1.5 text-xs font-bold transition"
+                        [class]="
+                          selectedPeriod() === period.key
+                            ? period.key === 'unclear'
+                              ? 'border-rose-600 bg-rose-600 text-white shadow-xs'
+                              : 'border-[#0F766E] bg-[#0F766E] text-white shadow-xs'
+                            : 'border-[#D5E3E4] bg-white text-[#142429] hover:border-[#0F766E]'
+                        "
                       >
                         {{ getPeriodLabel(period.key) }}
-                      </ion-chip>
+                      </button>
                     }
                   </div>
 

@@ -38,10 +38,10 @@ import { ViewModeService } from '../../core/services/view-mode.service';
       <ion-toolbar
         class="px-2 sm:px-5"
         [class]="viewMode.isDesktopView() ? 'lg:px-14' : ''"
-        style="--background: rgba(255, 255, 255, 0.96); --border-width: 0; --min-height: 66px;"
+        style="--background: rgba(255, 255, 255, 0.96); --border-width: 0; --min-height: 64px; --padding-start: 6px; --padding-end: 6px;"
       >
         @if (showBack && viewMode.isMobileView()) {
-          <ion-buttons slot="start">
+          <ion-buttons slot="start" class="shrink-0">
             <ion-back-button
               [defaultHref]="backHref"
               [text]="''"
@@ -50,17 +50,17 @@ import { ViewModeService } from '../../core/services/view-mode.service';
           </ion-buttons>
         }
 
-        <ion-title class="px-0">
-          <a routerLink="/" class="inline-flex items-center gap-2 text-[#0B3B3C] no-underline sm:gap-[10px]">
+        <ion-title class="min-w-0 px-0">
+          <a routerLink="/" class="inline-flex max-w-full items-center gap-2 text-[#0B3B3C] no-underline sm:gap-[10px]">
             <img
               src="assets/images/bus-thumb.jpg"
               alt="BUS FINDER"
               class="shrink-0 rounded-[10px] border border-[#D5E3E4] object-cover shadow-2xs"
-              [class]="viewMode.isMobileView() ? 'h-[34px] w-[34px]' : 'h-[40px] w-[40px]'"
+              [class]="viewMode.isMobileView() ? 'h-[32px] w-[32px]' : 'h-[40px] w-[40px]'"
             />
-            <span class="flex flex-col leading-[1.3]">
+            <span class="flex min-w-0 flex-col leading-[1.3]">
               <span
-                class="font-bold tracking-tight text-[#0B3B3C]"
+                class="truncate font-bold tracking-tight text-[#0B3B3C]"
                 [class]="viewMode.isMobileView() ? 'text-[13px]' : 'text-[15px]'"
               >
                 {{ lang.t().appName }}
@@ -78,7 +78,7 @@ import { ViewModeService } from '../../core/services/view-mode.service';
         @if (viewMode.isDesktopView()) {
           <nav
             slot="secondary"
-            class="flex items-center gap-6 lg:gap-7"
+            class="mr-4 flex items-center gap-6 lg:mr-6 lg:gap-7"
             aria-label="Primary navigation"
           >
             <a
@@ -106,12 +106,12 @@ import { ViewModeService } from '../../core/services/view-mode.service';
           </nav>
         }
 
-        <ion-buttons slot="end" class="gap-1.5 sm:gap-2">
+        <ion-buttons slot="end" class="shrink-0 gap-1.5 sm:gap-2.5">
           <!-- Separate Mobile View / PC View Switcher -->
           <div
             role="group"
             [attr.aria-label]="lang.t().viewMode.switchLabel"
-            class="inline-flex items-center rounded-full border border-[#D5E3E4] bg-[#F2F6F7] p-0.5 shadow-2xs"
+            class="inline-flex shrink-0 items-center rounded-full border border-[#D5E3E4] bg-[#F2F6F7] p-0.5 shadow-2xs"
           >
             <button
               type="button"
@@ -119,7 +119,7 @@ import { ViewModeService } from '../../core/services/view-mode.service';
               [attr.aria-pressed]="viewMode.isMobileView()"
               [attr.title]="lang.t().viewMode.mobile"
               [attr.aria-label]="lang.t().viewMode.mobile"
-              class="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-bold transition"
+              class="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-bold transition"
               [class]="
                 viewMode.isMobileView()
                   ? 'bg-[#0F766E] text-white shadow-xs'
@@ -135,7 +135,7 @@ import { ViewModeService } from '../../core/services/view-mode.service';
               [attr.aria-pressed]="viewMode.isDesktopView()"
               [attr.title]="lang.t().viewMode.pc"
               [attr.aria-label]="lang.t().viewMode.pc"
-              class="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-bold transition"
+              class="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-bold transition"
               [class]="
                 viewMode.isDesktopView()
                   ? 'bg-[#EA580C] text-white shadow-xs'

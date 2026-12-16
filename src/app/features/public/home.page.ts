@@ -54,9 +54,9 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
     <ion-content>
       @if (viewMode.isMobileView()) {
         <!-- DEDICATED MOBILE APP HOME VIEW -->
-        <div class="flex min-h-full flex-col pb-24">
+        <div class="flex min-h-full w-full max-w-full min-w-0 flex-col overflow-x-hidden pb-24">
           <!-- Mobile Top Bus Visual Showcase (unobstructed BISMILLAH bus) -->
-          <section class="px-4 pt-3.5">
+          <section class="w-full min-w-0 px-4 pt-3.5">
             <div
               class="relative flex h-[182px] w-full flex-col justify-end overflow-hidden rounded-[20px] border border-[#D5E3E4] bg-cover bg-[position:70%_center] p-4 shadow-md"
               style="background-image: linear-gradient(180deg, rgba(11, 59, 60, 0.08) 0%, rgba(11, 59, 60, 0.35) 52%, rgba(11, 59, 60, 0.94) 100%), url('assets/images/bus-hero-bg.jpg');"
@@ -64,7 +64,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
               <span class="mb-1.5 inline-flex w-fit items-center rounded-full bg-[#EA580C] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-white shadow-xs">
                 {{ lang.t().home.heroEyebrow }}
               </span>
-              <h1 class="m-0 text-[22px] font-bold leading-[1.25] text-white drop-shadow-xs">
+              <h1 class="m-0 text-[20px] font-bold leading-[1.25] text-white drop-shadow-xs">
                 {{ lang.t().home.welcomeMalayalam }}
               </h1>
               <p class="mt-0.5 text-[12px] font-medium text-amber-100">
@@ -74,10 +74,10 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
           </section>
 
           <!-- Mobile Sticky-style Search Card -->
-          <section class="px-4 pt-3.5">
+          <section class="w-full min-w-0 px-4 pt-3.5">
             <form
               (ngSubmit)="focusSearchResults()"
-              class="flex w-full items-center gap-2 rounded-[14px] border border-[#D5E3E4] bg-white py-1.5 pl-3 pr-1.5 shadow-sm"
+              class="flex w-full min-w-0 items-center gap-2 rounded-[14px] border border-[#D5E3E4] bg-white py-1.5 pl-3 pr-1.5 shadow-sm"
             >
               <ion-icon name="search-outline" class="shrink-0 text-[18px] text-[#0F766E]" />
               <input
@@ -109,8 +109,8 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
 
           <!-- Mobile Search Results -->
           @if (heroSearch().trim()) {
-            <section class="px-4 pt-4">
-              <div class="bf-glass-card rounded-[16px] border border-[#D5E3E4] p-3.5">
+            <section id="search-results-panel" class="w-full min-w-0 px-4 pt-4">
+              <div class="bf-glass-card w-full min-w-0 rounded-[16px] border border-[#D5E3E4] p-3.5">
                 <div class="flex items-center justify-between gap-2">
                   <h2 class="text-[14px] font-bold text-[#0B3B3C]">
                     {{ lang.t().home.heroSearchResultsTitle }} ({{ searchMatches().length }})
@@ -168,7 +168,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
           }
 
           <!-- Mobile Route Directory (1-Column App Cards) -->
-          <section class="flex-1 space-y-4 px-4 pt-5">
+          <section class="w-full min-w-0 flex-1 space-y-4 px-4 pt-5">
             <div class="space-y-0.5">
               <p class="text-[10px] font-bold tracking-wider text-[#EA580C]">
                 {{ lang.t().home.browseEyebrow }}
@@ -186,7 +186,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
             }
 
             <!-- Mobile Group 1 -->
-            <article class="bf-glass-card relative overflow-hidden rounded-[16px] border border-[#D5E3E4] p-4">
+            <article class="bf-glass-card relative w-full min-w-0 overflow-hidden rounded-[16px] border border-[#D5E3E4] p-4">
               <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#0F766E] to-[#4338CA]"></div>
               <div class="flex items-center gap-2.5 pt-1">
                 <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-teal-50 text-[#0F766E]">
@@ -227,7 +227,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
             </article>
 
             <!-- Mobile Group 2 -->
-            <article class="bf-glass-card relative overflow-hidden rounded-[16px] border border-[#D5E3E4] p-4">
+            <article class="bf-glass-card relative w-full min-w-0 overflow-hidden rounded-[16px] border border-[#D5E3E4] p-4">
               <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#EA580C] to-[#047857]"></div>
               <div class="flex items-center gap-2.5 pt-1">
                 <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-orange-50 text-[#EA580C]">
@@ -331,7 +331,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
 
           <!-- Search Results Panel -->
           @if (heroSearch().trim()) {
-            <section class="w-full px-8 pt-6 lg:px-[72px]">
+            <section id="search-results-panel" class="w-full px-8 pt-6 lg:px-[72px]">
               <div class="bf-glass-card mx-auto max-w-[1296px] rounded-[18px] border border-[#D5E3E4] p-5">
                 <div class="flex items-center justify-between gap-2">
                   <h2 class="text-[16px] font-bold text-[#0B3B3C]">
@@ -615,7 +615,14 @@ export class HomePage implements OnInit {
   }
 
   focusSearchResults(): void {
-    // Search results render reactively when heroSearch is non-empty
+    if (typeof document !== 'undefined' && this.heroSearch().trim()) {
+      setTimeout(() => {
+        document.getElementById('search-results-panel')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      }, 40);
+    }
   }
 
   directionLabel(directionId: RouteDirectionId): string {
