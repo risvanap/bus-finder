@@ -1,1 +1,94 @@
-/* You can add global styles to this file, and also import other style files */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #0B3B3C;
+  --brand-secondary: #EA580C;
+  --brand-accent: #0D9488;
+  --brand-indigo: #4338CA;
+  --surface-background: #F2F6F7;
+  --surface-default: #FFFFFF;
+  --surface-selected: #E6F4F1;
+  --stroke-subtle: #D5E3E4;
+  --text-primary: #142429;
+  --text-secondary: #4B6066;
+  --status-success: #16A34A;
+
+  --ion-font-family: "Inter", "Noto Sans Malayalam", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ion-background-color: #F2F6F7;
+  --ion-text-color: #142429;
+
+  --ion-color-primary: #0B3B3C;
+  --ion-color-primary-rgb: 11, 59, 60;
+  --ion-color-primary-contrast: #FFFFFF;
+  --ion-color-primary-shade: #093435;
+  --ion-color-primary-tint: #234F50;
+
+  --ion-color-secondary: #EA580C;
+  --ion-color-secondary-rgb: 234, 88, 12;
+  --ion-color-secondary-contrast: #FFFFFF;
+  --ion-color-secondary-shade: #CE4D0B;
+  --ion-color-secondary-tint: #EC6924;
+
+  --ion-color-success: #16A34A;
+  --ion-color-success-rgb: 22, 163, 74;
+  --ion-color-success-contrast: #FFFFFF;
+
+  --ion-color-warning: #D97706;
+  --ion-color-warning-rgb: 217, 119, 6;
+  --ion-color-warning-contrast: #FFFFFF;
+}
+
+body {
+  font-family: var(--ion-font-family);
+  background:
+    linear-gradient(180deg, rgba(240, 248, 247, 0.88) 0%, rgba(244, 247, 249, 0.94) 55%, rgba(248, 250, 252, 0.96) 100%),
+    url('/assets/images/bus-hero-bg.jpg') center / cover fixed no-repeat;
+  color: #142429;
+}
+
+ion-content {
+  --background:
+    linear-gradient(180deg, rgba(240, 248, 247, 0.88) 0%, rgba(244, 247, 249, 0.94) 55%, rgba(248, 250, 252, 0.96) 100%),
+    url('/assets/images/bus-hero-bg.jpg') center / cover fixed no-repeat;
+  --color: #142429;
+}
+
+.bf-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.bf-glass-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 28px -8px rgba(11, 59, 60, 0.12), 0 1px 3px rgba(11, 59, 60, 0.05);
+}
+
+/* Dedicated 420px Mobile App preview frame when Mobile View is selected on PC */
+body.bf-mobile-preview-body {
+  background:
+    linear-gradient(135deg, rgba(11, 59, 60, 0.88) 0%, rgba(15, 118, 110, 0.72) 100%),
+    url('/assets/images/bus-hero-bg.jpg') center / cover fixed no-repeat;
+}
+
+body.bf-mobile-preview-body ion-app {
+  max-width: 420px;
+  margin: 12px auto;
+  height: calc(100vh - 24px);
+  border-radius: 28px;
+  border: 6px solid #0B3B3C;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

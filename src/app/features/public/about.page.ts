@@ -1,0 +1,90 @@
+import { Component, inject } from '@angular/core';
+import { IonContent, IonIcon } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import {
+  checkmarkCircleOutline,
+  gitBranchOutline,
+  languageOutline,
+} from 'ionicons/icons';
+import { LanguageService } from '../../core/services/language.service';
+import { ViewModeService } from '../../core/services/view-mode.service';
+import { MobileNavComponent } from '../../shared/components/mobile-nav.component';
+import { PageFooterComponent } from '../../shared/components/page-footer.component';
+import { PageHeaderComponent } from '../../shared/components/page-header.component';
+
+@Component({
+  selector: 'app-about-page',
+  standalone: true,
+  imports: [IonContent, IonIcon, PageHeaderComponent, PageFooterComponent, MobileNavComponent],
+  template: `
+    <app-page-header [showBack]="true" backHref="/" />
+
+    <ion-content>
+      <div class="flex min-h-full flex-col">
+        <main
+          class="mx-auto w-full max-w-[960px] flex-1 space-y-5 px-4 pt-5 sm:px-8"
+          [class]="viewMode.isMobileView() ? 'pb-24' : 'pb-12'"
+        >
+          <!-- Hero Banner with Bus Photo Background -->
+          <section
+            class="rounded-[18px] bg-cover bg-center px-6 py-8 text-white shadow-md sm:px-8"
+            style="background-image: linear-gradient(115deg, rgba(11, 59, 60, 0.92) 0%, rgba(15, 82, 87, 0.80) 60%, rgba(234, 88, 12, 0.45) 100%), url('assets/images/bus-hero-bg.jpg');"
+          >
+            <span class="inline-flex items-center rounded-full bg-[#EA580C] px-3 py-1 text-[11px] font-bold text-white">
+              {{ lang.t().appName }}
+            </span>
+            <h1 class="mt-3 text-[28px] font-bold tracking-[-0.02em] text-white sm:text-[34px]">
+              {{ lang.t().about.pageTitle }}
+            </h1>
+            <p class="mt-1.5 text-[14px] text-teal-50">
+              {{ lang.t().about.scopeBody }}
+            </p>
+          </section>
+
+          <div class="grid gap-4" [class]="viewMode.isDesktopView() ? 'grid-cols-2' : 'grid-cols-1'">
+            <article class="bf-glass-card rounded-[16px] border border-[#D5E3E4] p-5">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-[11px] bg-teal-50 text-[#0F766E]">
+                <ion-icon name="git-branch-outline" class="text-[20px]" />
+              </span>
+              <h2 class="mt-3 text-[18px] font-bold text-[#0B3B3C]">
+                {{ lang.t().about.rulesTitle }}
+              </h2>
+              <ul class="mt-3 space-y-2">
+                @for (rule of lang.t().about.rules; track rule) {
+                  <li class="flex items-start gap-2 text-[13px] text-[#4B6066]">
+                    <ion-icon name="checkmark-circle-outline" class="mt-0.5 shrink-0 text-base text-[#16A34A]" />
+                    <span>{{ rule }}</span>
+                  </li>
+                }
+              </ul>
+            </article>
+
+            <article class="bf-glass-card rounded-[16px] border border-[#D5E3E4] p-5">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-[11px] bg-indigo-50 text-[#4338CA]">
+                <ion-icon name="language-outline" class="text-[20px]" />
+              </span>
+              <h2 class="mt-3 text-[18px] font-bold text-[#0B3B3C]">
+                {{ lang.t().about.malayalamSupportTitle }}
+              </h2>
+              <p class="mt-2 text-[13px] leading-relaxed text-[#4B6066]">
+                {{ lang.t().about.malayalamSupportBody }}
+              </p>
+            </article>
+          </div>
+        </main>
+
+        <app-page-footer />
+      </div>
+    </ion-content>
+
+    <app-mobile-nav />
+  `,
+})
+export class AboutPage {
+  readonly lang = inject(LanguageService);
+  readonly viewMode = inject(ViewModeService);
+
+  constructor() {
+    addIcons({ gitBranchOutline, checkmarkCircleOutline, languageOutline });
+  }
+}

@@ -1,10 +1,17 @@
 -- BUS FINDER: Initial PostgreSQL Schema for Supabase
--- Strictly enforces source poster restrictions (Poster 1 and Poster 2 only).
+-- Implements the 7 required tables:
+--   1. schedule_sources
+--   2. route_groups
+--   3. route_directions
+--   4. bus_operators
+--   5. bus_schedules
+--   6. admin_users
+--   7. schedule_change_logs
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
--- 1. Source Posters (Locked to poster_1 and poster_2)
-CREATE TABLE public.posters (
+-- 1. Schedule Sources (Locked strictly to Poster 1 and Poster 2)
+CREATE TABLE public.schedule_sources (
     id TEXT PRIMARY KEY CHECK (id IN ('poster_1', 'poster_2')),
     title_en TEXT NOT NULL,
     title_ml TEXT NOT NULL,
@@ -16,55 +23,83 @@ CREATE TABLE public.posters (
     historical_disclaimer_ml TEXT NOT NULL,
     image_storage_path TEXT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    CONSTRAINT chk_poster_dates CHECK (
+    CONSTRAINT chk_source_poster_dates CHECK (
         (id = 'poster_1' AND publication_date = DATE '2022-06-01' AND is_date_known = TRUE)
         OR
         (id = 'poster_2' AND publication_date IS NULL AND is_date_known = FALSE)
     )
 );
 
--- 2. Locations (Strictly limited to the three poster locations)
-CREATE TABLE public.locations (
-    id TEXT PRIMARY KEY CHECK (id IN ('wandoor', 'pookkottumpadam', 'palamadam')),
-    name_en TEXT NOT NULL,
-    name_ml TEXT NOT NULL
+-- 2. Route Groups (One group per source poster)
+CREATE TABLE public.route_groups (
+    id TEXT PRIMARY KEY CHECK (id IN ('poster_1_group', 'poster_2_group')),
+    source_id TEXT NOT NULL UNIQUE REFERENCES public.schedule_sources(id),
+    title_en TEXT NOT NULL,
+    title_ml TEXT NOT NULL,
+    subtitle_en TEXT NOT NULL,
+    subtitle_ml TEXT NOT NULL,
+    display_order SMALLINT NOT NULL UNIQUE
 );
 
--- 3. Fixed Routes (Strictly the 4 documented directions)
-CREATE TABLE public.routes (
+-- 3. Route Directions (Strictly the 4 permitted directions)
+CREATE TABLE public.route_directions (
     id TEXT PRIMARY KEY CHECK (id IN (
-        'poster1_towards_wandoor',
-        'poster1_towards_pookkottumpadam',
-        'poster2_wandoor_to_palamadam',
-        'poster2_palamadam_to_wandoor'
+        'towards_wandoor',
+        'towards_pookkottupadam',
+        'wandoor_to_palamadam',
+        'palamadam_to_wandoor'
     )),
-    slug TEXT NOT NULL UNIQUE,
-    poster_id TEXT NOT NULL REFERENCES public.posters(id),
-    origin_location_id TEXT NULL REFERENCES public.locations(id),
-    destination_location_id TEXT NOT NULL REFERENCES public.locations(id),
+    slug TEXT NOT NULL UNIQUE CHECK (slug IN (
+        'towards-wandoor',
+        'towards-pookkottupadam',
+        'wandoor-to-palamadam',
+        'palamadam-to-wandoor'
+    )),
+    route_group_id TEXT NOT NULL REFERENCES public.route_groups(id),
+    source_id TEXT NOT NULL REFERENCES public.schedule_sources(id),
+    origin_en TEXT NULL,
+    origin_ml TEXT NULL,
+    destination_en TEXT NOT NULL,
+    destination_ml TEXT NOT NULL,
     direction_label_en TEXT NOT NULL,
     direction_label_ml TEXT NOT NULL,
     display_order SMALLINT NOT NULL UNIQUE
 );
 
--- 4. Timetable Entries (Transcribed exclusively from Poster 1 and Poster 2)
-CREATE TABLE public.timetable_entries (
+-- 4. Bus Operators / Managed Bus Names
+CREATE TABLE public.bus_operators (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    poster_id TEXT NOT NULL REFERENCES public.posters(id),
-    route_id TEXT NOT NULL REFERENCES public.routes(id),
-    departure_time TIME NULL, -- NULL permitted only when original print is illegible
-    raw_time_text TEXT NOT NULL, -- Exact time string as printed on the poster
+    name_en TEXT NOT NULL,
+    name_ml TEXT NULL,
+    raw_poster_name TEXT NOT NULL,
+    notes_en TEXT NULL,
+    notes_ml TEXT NULL,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX idx_bus_operators_active ON public.bus_operators (is_active, name_en);
+
+-- 5. Bus Schedules (Transcribed exclusively from Poster 1 and Poster 2)
+CREATE TABLE public.bus_schedules (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    source_id TEXT NOT NULL REFERENCES public.schedule_sources(id),
+    route_direction_id TEXT NOT NULL REFERENCES public.route_directions(id),
+    bus_operator_id UUID NULL REFERENCES public.bus_operators(id) ON DELETE SET NULL,
+    departure_time TIME NULL, -- NULL allowed only when original print is illegible
+    raw_time_text TEXT NOT NULL, -- Exact time text printed on the poster
     bus_name_en TEXT NULL,
     bus_name_ml TEXT NULL,
     service_note_en TEXT NULL,
     service_note_ml TEXT NULL,
-    raw_poster_text TEXT NOT NULL, -- Verbatim source line for auditability
+    raw_poster_text TEXT NOT NULL, -- Verbatim line from poster
     poster_row_reference TEXT NULL,
     verification_status TEXT NOT NULL DEFAULT 'unverified'
         CHECK (verification_status IN ('verified', 'unclear', 'unverified')),
     unclear_reason_en TEXT NULL,
     unclear_reason_ml TEXT NULL,
-    is_published BOOLEAN NOT NULL DEFAULT TRUE,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     sort_order INTEGER NOT NULL DEFAULT 0,
     verified_by UUID NULL REFERENCES auth.users(id),
     verified_at TIMESTAMPTZ NULL,
@@ -82,27 +117,27 @@ CREATE TABLE public.timetable_entries (
     )
 );
 
-CREATE INDEX idx_timetable_route_sort
-    ON public.timetable_entries (route_id, sort_order, departure_time);
-CREATE INDEX idx_timetable_verification
-    ON public.timetable_entries (verification_status);
+CREATE INDEX idx_bus_schedules_direction_sort
+    ON public.bus_schedules (route_direction_id, sort_order, departure_time);
+CREATE INDEX idx_bus_schedules_status
+    ON public.bus_schedules (verification_status, is_active);
 
--- Ensure entry poster_id always matches its route's poster_id
-CREATE OR REPLACE FUNCTION public.enforce_entry_poster_match()
+-- Enforce that bus_schedules.source_id always matches route_directions.source_id
+CREATE OR REPLACE FUNCTION public.enforce_schedule_source_match()
 RETURNS TRIGGER AS $$
 DECLARE
-    expected_poster_id TEXT;
+    expected_source_id TEXT;
 BEGIN
-    SELECT poster_id INTO expected_poster_id
-    FROM public.routes
-    WHERE id = NEW.route_id;
+    SELECT source_id INTO expected_source_id
+    FROM public.route_directions
+    WHERE id = NEW.route_direction_id;
 
-    IF expected_poster_id IS NULL THEN
-        RAISE EXCEPTION 'Invalid route_id: %', NEW.route_id;
+    IF expected_source_id IS NULL THEN
+        RAISE EXCEPTION 'Invalid route_direction_id: %', NEW.route_direction_id;
     END IF;
 
-    IF NEW.poster_id <> expected_poster_id THEN
-        RAISE EXCEPTION 'poster_id (%) does not match route poster_id (%)', NEW.poster_id, expected_poster_id;
+    IF NEW.source_id <> expected_source_id THEN
+        RAISE EXCEPTION 'source_id (%) does not match direction source_id (%)', NEW.source_id, expected_source_id;
     END IF;
 
     NEW.updated_at := NOW();
@@ -110,13 +145,13 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER trg_timetable_entries_poster_match
-    BEFORE INSERT OR UPDATE ON public.timetable_entries
+CREATE TRIGGER trg_bus_schedules_source_match
+    BEFORE INSERT OR UPDATE ON public.bus_schedules
     FOR EACH ROW
-    EXECUTE FUNCTION public.enforce_entry_poster_match();
+    EXECUTE FUNCTION public.enforce_schedule_source_match();
 
--- 5. Admin Profiles (Linked to Supabase Auth)
-CREATE TABLE public.admin_profiles (
+-- 6. Admin Users (Linked to Supabase Auth)
+CREATE TABLE public.admin_users (
     id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
     email TEXT NOT NULL UNIQUE,
     full_name TEXT NOT NULL,
@@ -125,18 +160,19 @@ CREATE TABLE public.admin_profiles (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 6. Verification & Change Audit Logs (Append-only)
-CREATE TABLE public.verification_logs (
+-- 7. Schedule Change Logs (Immutable audit history)
+CREATE TABLE public.schedule_change_logs (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    entry_id UUID NOT NULL REFERENCES public.timetable_entries(id) ON DELETE CASCADE,
-    admin_id UUID NOT NULL REFERENCES public.admin_profiles(id),
+    schedule_id UUID NULL REFERENCES public.bus_schedules(id) ON DELETE SET NULL,
+    admin_id UUID NOT NULL REFERENCES public.admin_users(id),
     action TEXT NOT NULL CHECK (action IN (
         'created',
         'updated',
         'verified',
         'flagged_unclear',
-        'published',
-        'unpublished'
+        'activated',
+        'deactivated',
+        'deleted'
     )),
     previous_data JSONB NULL,
     new_data JSONB NOT NULL,
@@ -144,4 +180,4 @@ CREATE TABLE public.verification_logs (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX idx_verification_logs_entry ON public.verification_logs (entry_id, created_at DESC);
+CREATE INDEX idx_schedule_change_logs_created ON public.schedule_change_logs (created_at DESC);

@@ -1,13 +1,14 @@
 -- BUS FINDER: Row-Level Security (RLS) & Storage Policies
 
-ALTER TABLE public.posters ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.locations ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.routes ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.timetable_entries ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.admin_profiles ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.verification_logs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.schedule_sources ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.route_groups ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.route_directions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.bus_operators ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.bus_schedules ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.admin_users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.schedule_change_logs ENABLE ROW LEVEL SECURITY;
 
--- Helper functions for active admin role checks
+-- Helper functions for active admin verification
 CREATE OR REPLACE FUNCTION public.is_active_admin()
 RETURNS BOOLEAN
 LANGUAGE SQL
@@ -17,7 +18,7 @@ SET search_path = public
 AS $$
     SELECT EXISTS (
         SELECT 1
-        FROM public.admin_profiles
+        FROM public.admin_users
         WHERE id = auth.uid()
           AND is_active = TRUE
     );
@@ -32,93 +33,120 @@ SET search_path = public
 AS $$
     SELECT EXISTS (
         SELECT 1
-        FROM public.admin_profiles
+        FROM public.admin_users
         WHERE id = auth.uid()
           AND is_active = TRUE
           AND role = 'super_admin'
     );
 $$;
 
--- 1. posters: Public read; only super_admin may update image_storage_path
-CREATE POLICY "Public can read posters"
-    ON public.posters FOR SELECT
+-- 1. schedule_sources: Public read; super_admin may update image_storage_path
+CREATE POLICY "Public can read schedule_sources"
+    ON public.schedule_sources FOR SELECT
     TO anon, authenticated
     USING (TRUE);
 
-CREATE POLICY "Super admins can update posters"
-    ON public.posters FOR UPDATE
+CREATE POLICY "Super admins can update schedule_sources"
+    ON public.schedule_sources FOR UPDATE
     TO authenticated
     USING (public.is_super_admin())
     WITH CHECK (public.is_super_admin());
 
--- 2. locations: Public read only (immutable via migrations)
-CREATE POLICY "Public can read locations"
-    ON public.locations FOR SELECT
+-- 2. route_groups: Public read only (fixed to Poster 1 and Poster 2)
+CREATE POLICY "Public can read route_groups"
+    ON public.route_groups FOR SELECT
     TO anon, authenticated
     USING (TRUE);
 
--- 3. routes: Public read only (immutable via migrations)
-CREATE POLICY "Public can read routes"
-    ON public.routes FOR SELECT
+-- 3. route_directions: Public read only (fixed to 4 permitted directions)
+CREATE POLICY "Public can read route_directions"
+    ON public.route_directions FOR SELECT
     TO anon, authenticated
     USING (TRUE);
 
--- 4. timetable_entries: Public reads published rows; active admins manage entries
-CREATE POLICY "Public can read published timetable entries"
-    ON public.timetable_entries FOR SELECT
+-- 4. bus_operators: Public reads active operators; active admins manage operators
+CREATE POLICY "Public can read active bus_operators"
+    ON public.bus_operators FOR SELECT
     TO anon
-    USING (is_published = TRUE);
+    USING (is_active = TRUE);
 
-CREATE POLICY "Authenticated users read published or admin all"
-    ON public.timetable_entries FOR SELECT
+CREATE POLICY "Authenticated read active or admin all bus_operators"
+    ON public.bus_operators FOR SELECT
     TO authenticated
-    USING (is_published = TRUE OR public.is_active_admin());
+    USING (is_active = TRUE OR public.is_active_admin());
 
-CREATE POLICY "Active admins can insert timetable entries"
-    ON public.timetable_entries FOR INSERT
+CREATE POLICY "Active admins can insert bus_operators"
+    ON public.bus_operators FOR INSERT
     TO authenticated
     WITH CHECK (public.is_active_admin());
 
-CREATE POLICY "Active admins can update timetable entries"
-    ON public.timetable_entries FOR UPDATE
+CREATE POLICY "Active admins can update bus_operators"
+    ON public.bus_operators FOR UPDATE
     TO authenticated
     USING (public.is_active_admin())
     WITH CHECK (public.is_active_admin());
 
-CREATE POLICY "Super admins can delete timetable entries"
-    ON public.timetable_entries FOR DELETE
+CREATE POLICY "Super admins can delete bus_operators"
+    ON public.bus_operators FOR DELETE
     TO authenticated
     USING (public.is_super_admin());
 
--- 5. admin_profiles: Admins read own profile; super_admins manage all
-CREATE POLICY "Admins read own profile or super_admin reads all"
-    ON public.admin_profiles FOR SELECT
+-- 5. bus_schedules: Public reads active schedules; active admins manage schedules
+CREATE POLICY "Public can read active bus_schedules"
+    ON public.bus_schedules FOR SELECT
+    TO anon
+    USING (is_active = TRUE);
+
+CREATE POLICY "Authenticated read active or admin all bus_schedules"
+    ON public.bus_schedules FOR SELECT
+    TO authenticated
+    USING (is_active = TRUE OR public.is_active_admin());
+
+CREATE POLICY "Active admins can insert bus_schedules"
+    ON public.bus_schedules FOR INSERT
+    TO authenticated
+    WITH CHECK (public.is_active_admin());
+
+CREATE POLICY "Active admins can update bus_schedules"
+    ON public.bus_schedules FOR UPDATE
+    TO authenticated
+    USING (public.is_active_admin())
+    WITH CHECK (public.is_active_admin());
+
+CREATE POLICY "Super admins can delete bus_schedules"
+    ON public.bus_schedules FOR DELETE
+    TO authenticated
+    USING (public.is_super_admin());
+
+-- 6. admin_users: Admins read own row; super_admin manages all
+CREATE POLICY "Admins read own row or super_admin reads all"
+    ON public.admin_users FOR SELECT
     TO authenticated
     USING (id = auth.uid() OR public.is_super_admin());
 
-CREATE POLICY "Super admins insert admin profiles"
-    ON public.admin_profiles FOR INSERT
+CREATE POLICY "Super admins insert admin_users"
+    ON public.admin_users FOR INSERT
     TO authenticated
     WITH CHECK (public.is_super_admin());
 
-CREATE POLICY "Super admins update admin profiles"
-    ON public.admin_profiles FOR UPDATE
+CREATE POLICY "Super admins update admin_users"
+    ON public.admin_users FOR UPDATE
     TO authenticated
     USING (public.is_super_admin())
     WITH CHECK (public.is_super_admin());
 
--- 6. verification_logs: Active admins can read & append; immutable (no update/delete)
-CREATE POLICY "Active admins can read verification logs"
-    ON public.verification_logs FOR SELECT
+-- 7. schedule_change_logs: Active admins read & append; immutable
+CREATE POLICY "Active admins read schedule_change_logs"
+    ON public.schedule_change_logs FOR SELECT
     TO authenticated
     USING (public.is_active_admin());
 
-CREATE POLICY "Active admins can append verification logs"
-    ON public.verification_logs FOR INSERT
+CREATE POLICY "Active admins append schedule_change_logs"
+    ON public.schedule_change_logs FOR INSERT
     TO authenticated
     WITH CHECK (public.is_active_admin() AND admin_id = auth.uid());
 
--- Storage bucket for archival poster images (private/admin-managed or controlled read)
+-- Storage bucket for archival poster images
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('poster-archives', 'poster-archives', FALSE)
 ON CONFLICT (id) DO NOTHING;
