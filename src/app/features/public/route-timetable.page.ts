@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, NgZone, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { IonButton, IonContent, IonIcon, IonToggle } from '@ionic/angular/standalone';
@@ -13,6 +13,7 @@ import {
   refreshOutline,
   searchOutline,
   swapHorizontalOutline,
+  timeOutline,
   warningOutline,
 } from 'ionicons/icons';
 import {
@@ -33,6 +34,7 @@ import {
   getRouteTheme,
   getTimeBadgeGradient,
 } from '../../core/utils/color-themes';
+import { NextBusMatch, findNextBus, formatCountdown } from '../../core/utils/next-bus.util';
 import { BusDetailModalComponent } from '../../shared/components/bus-detail-modal.component';
 import { BusPhotoBadgeComponent } from '../../shared/components/bus-photo-badge.component';
 import { MobileNavComponent } from '../../shared/components/mobile-nav.component';
@@ -187,6 +189,35 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
                   </span>
                 </header>
 
+                <!-- Next Bus Live Highlight Card -->
+                @if (nextBus(); as nb) {
+                  <button
+                    type="button"
+                    (click)="selectedSchedule.set(nb.schedule)"
+                    class="flex w-full items-center justify-between gap-3 rounded-[16px] bg-gradient-to-r from-[#0B3B3C] via-[#0F5E5B] to-[#0F766E] p-4 text-left text-white shadow-md transition hover:brightness-105"
+                  >
+                    <div class="flex min-w-0 flex-1 items-center gap-3">
+                      <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#EA580C] text-white shadow-xs">
+                        <ion-icon name="time-outline" class="text-[20px]" />
+                      </span>
+                      <div class="min-w-0 flex-1">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-amber-200">
+                          {{ nb.isTomorrow ? lang.t().nextBus.tomorrowBadge : lang.t().nextBus.badgeLabel }}
+                        </p>
+                        <p class="truncate text-[16px] font-bold text-white">
+                          {{ lang.pick(nb.schedule.bus_name_en, nb.schedule.bus_name_ml) || nb.schedule.raw_poster_text }}
+                        </p>
+                        <p class="text-[12px] font-semibold text-teal-100">
+                          {{ nextBusCountdown(nb) }}
+                        </p>
+                      </div>
+                    </div>
+                    <span class="bf-time shrink-0 rounded-[12px] bg-white px-3.5 py-2 text-[22px] font-extrabold text-[#0B3B3C] shadow-xs">
+                      {{ nb.schedule.raw_time_text }}
+                    </span>
+                  </button>
+                }
+
                 <!-- Search & Time-of-Day Filter Bar -->
                 <div class="bf-glass-card space-y-3 rounded-[16px] border border-[#D5E3E4] p-3.5">
                   <div class="flex items-center gap-2.5 rounded-[10px] border border-[#D5E3E4] bg-white px-3 py-2">
@@ -294,9 +325,11 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
                             (click)="selectedSchedule.set(item)"
                             class="bf-glass-card cursor-pointer rounded-[16px] border p-3 transition active:scale-[0.99]"
                             [class]="
-                              item.verification_status === 'unclear'
-                                ? 'border-rose-300 bg-rose-50/30'
-                                : 'border-[#D5E3E4]'
+                              nextBus()?.schedule?.id === item.id
+                                ? 'border-[#EA580C] bg-orange-50/40 ring-2 ring-[#EA580C]/45'
+                                : item.verification_status === 'unclear'
+                                  ? 'border-rose-300 bg-rose-50/30'
+                                  : 'border-[#D5E3E4]'
                             "
                           >
                             <div class="flex items-center justify-between gap-2.5">
@@ -327,6 +360,14 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
 
                             <div class="mt-2.5 flex items-center justify-between gap-2 border-t border-[#E6EFF0] pt-2">
                               <div class="min-w-0 flex-1">
+                                @if (nextBus(); as nb) {
+                                  @if (nb.schedule.id === item.id) {
+                                    <span class="mb-1 inline-flex items-center gap-1 rounded-full bg-[#EA580C] px-2 py-0.5 text-[10px] font-bold text-white">
+                                      <ion-icon name="time-outline" class="text-[11px]" />
+                                      {{ nextBusCountdown(nb) }}
+                                    </span>
+                                  }
+                                }
                                 <div class="flex flex-wrap items-baseline gap-x-2">
                                   <h3 class="text-[15px] font-bold text-[#142429]">
                                     {{ lang.pick(item.bus_name_en, item.bus_name_ml) || item.raw_poster_text }}
@@ -367,9 +408,11 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
                             (click)="selectedSchedule.set(item)"
                             class="bf-glass-card flex cursor-pointer items-center justify-between gap-4 rounded-[14px] border px-4 py-3 transition hover:-translate-y-0.5 hover:border-[#0F766E]"
                             [class]="
-                              item.verification_status === 'unclear'
-                                ? 'border-rose-300 bg-rose-50/30'
-                                : 'border-[#D5E3E4]'
+                              nextBus()?.schedule?.id === item.id
+                                ? 'border-[#EA580C] bg-orange-50/40 ring-2 ring-[#EA580C]/45'
+                                : item.verification_status === 'unclear'
+                                  ? 'border-rose-300 bg-rose-50/30'
+                                  : 'border-[#D5E3E4]'
                             "
                           >
                             <div class="flex min-w-0 flex-1 items-center gap-4">
@@ -387,6 +430,14 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
                               </div>
 
                               <div class="min-w-0 flex-1">
+                                @if (nextBus(); as nb) {
+                                  @if (nb.schedule.id === item.id) {
+                                    <span class="mb-1 inline-flex items-center gap-1 rounded-full bg-[#EA580C] px-2.5 py-0.5 text-[10px] font-bold text-white">
+                                      <ion-icon name="time-outline" class="text-[11px]" />
+                                      {{ lang.t().nextBus.badgeLabel }} · {{ nextBusCountdown(nb) }}
+                                    </span>
+                                  }
+                                }
                                 <h3 class="truncate text-[16px] font-bold text-[#142429]">
                                   {{ lang.pick(item.bus_name_en, item.bus_name_ml) || item.raw_poster_text }}
                                 </h3>
@@ -462,7 +513,10 @@ export class RouteTimetablePage implements OnInit {
   private readonly whatsapp = inject(WhatsAppShareService);
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly ngZone = inject(NgZone);
 
+  readonly now = signal<Date>(new Date());
   readonly fixedDirections = FIXED_DIRECTIONS;
   readonly group1Directions = FIXED_DIRECTIONS.filter((d) => d.route_group_id === 'poster_1_group');
   readonly group2Directions = FIXED_DIRECTIONS.filter((d) => d.route_group_id === 'poster_2_group');
@@ -497,6 +551,10 @@ export class RouteTimetablePage implements OnInit {
     if (!dir) return null;
     return this.sources()[dir.source_id] ?? null;
   });
+
+  readonly nextBus = computed<NextBusMatch | null>(() =>
+    findNextBus(this.schedules(), this.now())
+  );
 
   readonly filteredSchedules = computed<BusSchedule[]>(() => {
     const query = this.searchQuery().trim().toLowerCase();
@@ -550,8 +608,18 @@ export class RouteTimetablePage implements OnInit {
       refreshOutline,
       searchOutline,
       swapHorizontalOutline,
+      timeOutline,
       warningOutline,
     });
+
+    if (typeof window !== 'undefined') {
+      this.ngZone.runOutsideAngular(() => {
+        const timer = window.setInterval(() => {
+          this.ngZone.run(() => this.now.set(new Date()));
+        }, 30000);
+        this.destroyRef.onDestroy(() => window.clearInterval(timer));
+      });
+    }
   }
 
   async ngOnInit(): Promise<void> {
@@ -645,5 +713,9 @@ export class RouteTimetablePage implements OnInit {
       case 'unclear':
         return this.lang.t().route.unclearOnly;
     }
+  }
+
+  nextBusCountdown(match: NextBusMatch): string {
+    return formatCountdown(match.minutesUntil, this.lang.language(), match.isTomorrow);
   }
 }

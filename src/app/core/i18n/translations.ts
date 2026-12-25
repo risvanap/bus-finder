@@ -23,6 +23,12 @@ export interface AppTranslation {
     pc: string;
     switchLabel: string;
   };
+  nextBus: {
+    sectionTitle: string;
+    sectionSubtitle: string;
+    badgeLabel: string;
+    tomorrowBadge: string;
+  };
   disclaimer: {
     globalTitle: string;
     globalBody: string;
@@ -195,6 +201,12 @@ export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
       mobile: 'Mobile',
       pc: 'PC',
       switchLabel: 'Switch layout between Mobile View and PC View',
+    },
+    nextBus: {
+      sectionTitle: 'Next Bus Departures',
+      sectionSubtitle: 'Based on your device clock',
+      badgeLabel: 'NEXT BUS',
+      tomorrowBadge: 'TOMORROW',
     },
     disclaimer: {
       globalTitle: 'Current Local Bus Timetable',
@@ -380,6 +392,12 @@ export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
       mobile: 'മൊബൈൽ',
       pc: 'പിസി',
       switchLabel: 'മൊബൈൽ വ്യൂവും പിസി വ്യൂവും മാറ്റുക',
+    },
+    nextBus: {
+      sectionTitle: 'ഇനി വരുന്ന ബസ്സുകൾ',
+      sectionSubtitle: 'നിങ്ങളുടെ ഫോണിലെ/പിസിയിലെ ഇപ്പോഴത്തെ സമയപ്രകാരം',
+      badgeLabel: 'അടുത്ത ബസ്',
+      tomorrowBadge: 'നാളെ ആദ്യ ബസ്',
     },
     disclaimer: {
       globalTitle: 'നിലവിലുള്ള പ്രാദേശിക ബസ് സമയക്രമം',

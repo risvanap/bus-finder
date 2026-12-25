@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, NgZone, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { IonContent, IonIcon, IonSpinner } from '@ionic/angular/standalone';
@@ -9,6 +9,7 @@ import {
   gitBranchOutline,
   searchOutline,
   swapHorizontalOutline,
+  timeOutline,
 } from 'ionicons/icons';
 import {
   BusSchedule,
@@ -27,6 +28,7 @@ import {
   getRouteTheme,
   getTimeBadgeGradient,
 } from '../../core/utils/color-themes';
+import { NextBusMatch, findNextBus, formatCountdown } from '../../core/utils/next-bus.util';
 import { BusDetailModalComponent } from '../../shared/components/bus-detail-modal.component';
 import { BusPhotoBadgeComponent } from '../../shared/components/bus-photo-badge.component';
 import { MobileNavComponent } from '../../shared/components/mobile-nav.component';
@@ -162,6 +164,51 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
                       </button>
                     }
                   </div>
+                }
+              </div>
+            </section>
+          }
+
+          <!-- Mobile Next Bus Departures -->
+          @if (nextBusesByDirection().length > 0) {
+            <section class="w-full min-w-0 px-4 pt-4">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <ion-icon name="time-outline" class="text-[16px] text-[#EA580C]" />
+                  <h2 class="text-[14px] font-bold text-[#0B3B3C]">
+                    {{ lang.t().nextBus.sectionTitle }}
+                  </h2>
+                </div>
+                <span class="truncate text-[10px] font-medium text-[#4B6066]">
+                  {{ lang.t().nextBus.sectionSubtitle }}
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                @for (entry of nextBusesByDirection(); track entry.direction.id) {
+                  <button
+                    type="button"
+                    (click)="selectedModalSchedule.set(entry.match.schedule)"
+                    class="bf-glass-card flex min-w-0 flex-col items-start gap-1.5 rounded-[14px] border border-[#D5E3E4] p-3 text-left transition active:scale-[0.98]"
+                  >
+                    <span
+                      class="max-w-full truncate rounded-full px-2 py-0.5 text-[9px] font-bold"
+                      [class]="routeTheme(entry.direction.id).pillBgClass + ' ' + routeTheme(entry.direction.id).pillTextClass"
+                    >
+                      {{ lang.pick(entry.direction.direction_label_en, entry.direction.direction_label_ml) }}
+                    </span>
+                    <span class="bf-time text-[20px] font-extrabold leading-none text-[#0B3B3C]">
+                      {{ entry.match.schedule.raw_time_text }}
+                    </span>
+                    <p class="w-full truncate text-[12px] font-bold text-[#142429]">
+                      {{ lang.pick(entry.match.schedule.bus_name_en, entry.match.schedule.bus_name_ml) || entry.match.schedule.raw_poster_text }}
+                    </p>
+                    <span
+                      class="inline-flex max-w-full items-center gap-1 truncate rounded-full px-2 py-0.5 text-[9.5px] font-bold"
+                      [class]="entry.match.isTomorrow ? 'bg-slate-100 text-slate-700' : 'bg-orange-50 text-[#EA580C]'"
+                    >
+                      {{ nextBusCountdown(entry.match) }}
+                    </span>
+                  </button>
                 }
               </div>
             </section>
@@ -389,6 +436,72 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
             </section>
           }
 
+          <!-- PC Next Bus Departures Strip -->
+          @if (nextBusesByDirection().length > 0) {
+            <section class="w-full px-8 pt-7 lg:px-[72px]">
+              <div class="mx-auto max-w-[1296px] space-y-3">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-orange-50 text-[#EA580C]">
+                    <ion-icon name="time-outline" class="text-[18px]" />
+                  </span>
+                  <div>
+                    <h2 class="text-[18px] font-bold leading-tight text-[#0B3B3C]">
+                      {{ lang.t().nextBus.sectionTitle }}
+                    </h2>
+                    <p class="text-[11px] font-medium text-[#4B6066]">
+                      {{ lang.t().nextBus.sectionSubtitle }}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3.5 xl:grid-cols-4">
+                  @for (entry of nextBusesByDirection(); track entry.direction.id) {
+                    <button
+                      type="button"
+                      (click)="selectedModalSchedule.set(entry.match.schedule)"
+                      class="bf-glass-card group flex min-w-0 flex-col items-start gap-2 rounded-[16px] border border-[#D5E3E4] p-4 text-left transition hover:-translate-y-0.5 hover:border-[#EA580C]"
+                    >
+                      <div class="flex w-full items-center justify-between gap-2">
+                        <span
+                          class="max-w-[70%] truncate rounded-full px-2.5 py-0.5 text-[10px] font-bold"
+                          [class]="routeTheme(entry.direction.id).pillBgClass + ' ' + routeTheme(entry.direction.id).pillTextClass"
+                        >
+                          {{ lang.pick(entry.direction.direction_label_en, entry.direction.direction_label_ml) }}
+                        </span>
+                        <span
+                          class="shrink-0 rounded-full px-2 py-0.5 text-[9.5px] font-bold"
+                          [class]="entry.match.isTomorrow ? 'bg-slate-100 text-slate-600' : 'bg-emerald-50 text-[#047857]'"
+                        >
+                          {{ entry.match.isTomorrow ? lang.t().nextBus.tomorrowBadge : lang.t().nextBus.badgeLabel }}
+                        </span>
+                      </div>
+
+                      <div class="flex w-full items-center justify-between gap-3">
+                        <div class="min-w-0">
+                          <p class="truncate text-[15px] font-bold text-[#142429]">
+                            {{ lang.pick(entry.match.schedule.bus_name_en, entry.match.schedule.bus_name_ml) || entry.match.schedule.raw_poster_text }}
+                          </p>
+                          <p
+                            class="mt-0.5 text-[11px] font-bold"
+                            [class]="entry.match.isTomorrow ? 'text-[#4B6066]' : 'text-[#EA580C]'"
+                          >
+                            {{ nextBusCountdown(entry.match) }}
+                          </p>
+                        </div>
+                        <span
+                          class="bf-time shrink-0 rounded-[10px] bg-gradient-to-br px-3 py-1.5 text-[20px] font-extrabold text-white shadow-xs"
+                          [class]="timeGradient(entry.match.schedule.departure_time)"
+                        >
+                          {{ entry.match.schedule.raw_time_text }}
+                        </span>
+                      </div>
+                    </button>
+                  }
+                </div>
+              </div>
+            </section>
+          }
+
           <!-- Main Route Selection Cards (2-Column PC Layout) -->
           <section class="w-full flex-1 px-8 py-9 pb-10 lg:px-[72px]">
             <div class="mx-auto max-w-[1296px] space-y-5">
@@ -531,7 +644,10 @@ export class HomePage implements OnInit {
   readonly lang = inject(LanguageService);
   readonly viewMode = inject(ViewModeService);
   private readonly supabase = inject(SupabaseService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly ngZone = inject(NgZone);
 
+  readonly now = signal<Date>(new Date());
   readonly loading = signal<boolean>(false);
   readonly sources = signal<Record<SourceId, ScheduleSource>>(FIXED_SOURCES);
   readonly directions = signal<readonly RouteDirection[]>(FIXED_DIRECTIONS);
@@ -586,6 +702,20 @@ export class HomePage implements OnInit {
     return stats;
   });
 
+  readonly nextBusesByDirection = computed(() => {
+    const currentNow = this.now();
+    const list = this.schedules();
+    return this.directions()
+      .map((direction) => {
+        const match = findNextBus(
+          list.filter((s) => s.route_direction_id === direction.id),
+          currentNow
+        );
+        return match ? { direction, match } : null;
+      })
+      .filter((entry): entry is { direction: RouteDirection; match: NextBusMatch } => entry !== null);
+  });
+
   constructor() {
     addIcons({
       searchOutline,
@@ -593,7 +723,17 @@ export class HomePage implements OnInit {
       gitBranchOutline,
       swapHorizontalOutline,
       chevronForwardOutline,
+      timeOutline,
     });
+
+    if (typeof window !== 'undefined') {
+      this.ngZone.runOutsideAngular(() => {
+        const timer = window.setInterval(() => {
+          this.ngZone.run(() => this.now.set(new Date()));
+        }, 30000);
+        this.destroyRef.onDestroy(() => window.clearInterval(timer));
+      });
+    }
   }
 
   async ngOnInit(): Promise<void> {
@@ -640,5 +780,9 @@ export class HomePage implements OnInit {
 
   operatorRing(busName: string): string {
     return getOperatorRingClass(busName);
+  }
+
+  nextBusCountdown(match: NextBusMatch): string {
+    return formatCountdown(match.minutesUntil, this.lang.language(), match.isTomorrow);
   }
 }
