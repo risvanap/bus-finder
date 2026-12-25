@@ -29,6 +29,26 @@ export interface AppTranslation {
     badgeLabel: string;
     tomorrowBadge: string;
   };
+  favorites: {
+    sectionTitle: string;
+    routesLabel: string;
+    busesLabel: string;
+    pinRoute: string;
+    unpinRoute: string;
+    pinBus: string;
+    unpinBus: string;
+  };
+  busTrips: {
+    viewAllTrips: string;
+    pageSubtitle: string;
+    totalTrips: string;
+    noTripsTitle: string;
+    noTripsBody: string;
+  };
+  routeActions: {
+    shareRouteWhatsApp: string;
+    printPdf: string;
+  };
   disclaimer: {
     globalTitle: string;
     globalBody: string;
@@ -207,6 +227,26 @@ export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
       sectionSubtitle: 'Based on your device clock',
       badgeLabel: 'NEXT BUS',
       tomorrowBadge: 'TOMORROW',
+    },
+    favorites: {
+      sectionTitle: 'Favorites',
+      routesLabel: 'Pinned Routes',
+      busesLabel: 'Pinned Buses',
+      pinRoute: 'Save route to favorites',
+      unpinRoute: 'Remove route from favorites',
+      pinBus: 'Save bus to favorites',
+      unpinBus: 'Remove bus from favorites',
+    },
+    busTrips: {
+      viewAllTrips: 'View all trips for this bus',
+      pageSubtitle: 'All scheduled departures across the four directions',
+      totalTrips: 'trips',
+      noTripsTitle: 'No trips found',
+      noTripsBody: 'No scheduled departures matched this bus name.',
+    },
+    routeActions: {
+      shareRouteWhatsApp: 'Share list on WhatsApp',
+      printPdf: 'Print / PDF',
     },
     disclaimer: {
       globalTitle: 'Current Local Bus Timetable',
@@ -398,6 +438,26 @@ export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
       sectionSubtitle: 'നിങ്ങളുടെ ഫോണിലെ/പിസിയിലെ ഇപ്പോഴത്തെ സമയപ്രകാരം',
       badgeLabel: 'അടുത്ത ബസ്',
       tomorrowBadge: 'നാളെ ആദ്യ ബസ്',
+    },
+    favorites: {
+      sectionTitle: 'പ്രിയപ്പെട്ടവ',
+      routesLabel: 'പിൻ ചെയ്ത റൂട്ടുകൾ',
+      busesLabel: 'പിൻ ചെയ്ത ബസുകൾ',
+      pinRoute: 'പ്രിയപ്പെട്ട റൂട്ടിൽ ചേർക്കുക',
+      unpinRoute: 'പ്രിയപ്പെട്ട റൂട്ടിൽ നിന്ന് ഒഴിവാക്കുക',
+      pinBus: 'പ്രിയപ്പെട്ട ബസ്സിൽ ചേർക്കുക',
+      unpinBus: 'പ്രിയപ്പെട്ട ബസ്സിൽ നിന്ന് ഒഴിവാക്കുക',
+    },
+    busTrips: {
+      viewAllTrips: 'ഈ ബസിന്റെ എല്ലാ ട്രിപ്പുകളും കാണുക',
+      pageSubtitle: 'നാല് ദിശകളിലുമുള്ള ഈ ബസിന്റെ മുഴുവൻ സമയക്രമം',
+      totalTrips: 'ട്രിപ്പുകൾ',
+      noTripsTitle: 'ട്രിപ്പുകൾ കണ്ടെത്തിയില്ല',
+      noTripsBody: 'ഈ ബസിന്റെ പേരുമായി പൊരുത്തപ്പെടുന്ന സമയക്രമം ലഭ്യമല്ല.',
+    },
+    routeActions: {
+      shareRouteWhatsApp: 'ലിസ്റ്റ് WhatsApp-ൽ ഷെയർ',
+      printPdf: 'പ്രിന്റ് / PDF',
     },
     disclaimer: {
       globalTitle: 'നിലവിലുള്ള പ്രാദേശിക ബസ് സമയക്രമം',

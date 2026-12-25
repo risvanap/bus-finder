@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   IonButton,
   IonButtons,
@@ -10,8 +11,9 @@ import {
   IonToolbar,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { closeOutline, logoWhatsapp } from 'ionicons/icons';
+import { closeOutline, listOutline, logoWhatsapp, star, starOutline } from 'ionicons/icons';
 import { BusSchedule, RouteDirection, ScheduleSource } from '../../core/models/timetable.models';
+import { FavoritesService } from '../../core/services/favorites.service';
 import { LanguageService } from '../../core/services/language.service';
 import { ViewModeService } from '../../core/services/view-mode.service';
 import { WhatsAppShareService } from '../../core/services/whatsapp-share.service';
@@ -26,6 +28,7 @@ import { BusPhotoBadgeComponent } from './bus-photo-badge.component';
   selector: 'app-bus-detail-modal',
   standalone: true,
   imports: [
+    RouterLink,
     IonModal,
     IonHeader,
     IonToolbar,
@@ -127,6 +130,38 @@ import { BusPhotoBadgeComponent } from './bus-photo-badge.component';
               </div>
 
               <div class="space-y-2.5 pt-1">
+                @if (item.bus_name_en) {
+                  <div class="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      (click)="favorites.toggleBus(item.bus_name_en)"
+                      class="inline-flex items-center justify-center gap-1.5 rounded-[10px] border px-3 py-2.5 text-[12px] font-bold transition"
+                      [class]="
+                        favorites.isFavoriteBus(item.bus_name_en)
+                          ? 'border-amber-300 bg-amber-50 text-amber-800'
+                          : 'border-[#D5E3E4] bg-white text-[#0B3B3C] hover:border-amber-300'
+                      "
+                    >
+                      <ion-icon
+                        [name]="favorites.isFavoriteBus(item.bus_name_en) ? 'star' : 'star-outline'"
+                        class="text-[15px]"
+                      />
+                      <span class="truncate">
+                        {{ favorites.isFavoriteBus(item.bus_name_en) ? lang.t().favorites.unpinBus : lang.t().favorites.pinBus }}
+                      </span>
+                    </button>
+
+                    <a
+                      [routerLink]="['/buses', item.bus_name_en]"
+                      (click)="closed.emit()"
+                      class="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#0F766E]/35 bg-teal-50 px-3 py-2.5 text-[12px] font-bold text-[#0F766E] no-underline transition hover:bg-teal-100"
+                    >
+                      <ion-icon name="list-outline" class="text-[15px]" />
+                      <span class="truncate">{{ lang.t().busTrips.viewAllTrips }}</span>
+                    </a>
+                  </div>
+                }
+
                 <ion-button
                   expand="block"
                   color="success"
@@ -155,6 +190,7 @@ import { BusPhotoBadgeComponent } from './bus-photo-badge.component';
 export class BusDetailModalComponent {
   readonly lang = inject(LanguageService);
   readonly viewMode = inject(ViewModeService);
+  readonly favorites = inject(FavoritesService);
   private readonly whatsapp = inject(WhatsAppShareService);
 
   @Input() isOpen = false;
@@ -164,7 +200,7 @@ export class BusDetailModalComponent {
   @Output() closed = new EventEmitter<void>();
 
   constructor() {
-    addIcons({ closeOutline, logoWhatsapp });
+    addIcons({ closeOutline, logoWhatsapp, star, starOutline, listOutline });
   }
 
   shareOnWhatsApp(item: BusSchedule): void {

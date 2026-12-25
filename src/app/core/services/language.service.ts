@@ -41,13 +41,13 @@ export class LanguageService {
 
   private loadInitialLanguage(): AppLanguage {
     if (typeof localStorage === 'undefined') {
-      return 'en';
+      return 'ml';
     }
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return saved === 'ml' ? 'ml' : 'en';
+      return saved === 'en' ? 'en' : 'ml';
     } catch {
-      return 'en';
+      return 'ml';
     }
   }
 }

@@ -10,8 +10,11 @@ import {
   gitBranchOutline,
   locationOutline,
   logoWhatsapp,
+  printOutline,
   refreshOutline,
   searchOutline,
+  star,
+  starOutline,
   swapHorizontalOutline,
   timeOutline,
   warningOutline,
@@ -25,6 +28,7 @@ import {
   ScheduleSource,
   SourceId,
 } from '../../core/models/timetable.models';
+import { FavoritesService } from '../../core/services/favorites.service';
 import { LanguageService } from '../../core/services/language.service';
 import { SupabaseService } from '../../core/services/supabase.service';
 import { ViewModeService } from '../../core/services/view-mode.service';
@@ -184,9 +188,23 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
                       </h1>
                     </div>
                   </div>
-                  <span class="rounded-full bg-white/20 px-3.5 py-1 text-xs font-bold text-white backdrop-blur-xs">
-                    {{ filteredSchedules().length }} {{ lang.t().home.entriesCountLabel }}
-                  </span>
+                  <div class="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      (click)="favorites.toggleRoute(dir.id)"
+                      [attr.aria-label]="favorites.isFavoriteRoute(dir.id) ? lang.t().favorites.unpinRoute : lang.t().favorites.pinRoute"
+                      class="bf-no-print inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-white/15 text-white transition hover:bg-white/25"
+                    >
+                      <ion-icon
+                        [name]="favorites.isFavoriteRoute(dir.id) ? 'star' : 'star-outline'"
+                        class="text-[17px]"
+                        [class]="favorites.isFavoriteRoute(dir.id) ? 'text-amber-300' : 'text-white'"
+                      />
+                    </button>
+                    <span class="rounded-full bg-white/20 px-3.5 py-1 text-xs font-bold text-white backdrop-blur-xs">
+                      {{ filteredSchedules().length }} {{ lang.t().home.entriesCountLabel }}
+                    </span>
+                  </div>
                 </header>
 
                 <!-- Next Bus Live Highlight Card -->
@@ -248,6 +266,28 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
                         {{ getPeriodLabel(period.key) }}
                       </button>
                     }
+                  </div>
+
+                  <!-- Route Share (WhatsApp) & Print/PDF Actions -->
+                  <div class="bf-no-print flex flex-wrap items-center gap-2 border-t border-[#E6EFF0] pt-2.5">
+                    <button
+                      type="button"
+                      (click)="shareFilteredRoute()"
+                      [disabled]="filteredSchedules().length === 0"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3.5 py-1.5 text-xs font-bold text-[#15803D] transition hover:bg-green-100 disabled:opacity-50"
+                    >
+                      <ion-icon name="logo-whatsapp" class="text-[15px]" />
+                      <span>{{ lang.t().routeActions.shareRouteWhatsApp }}</span>
+                    </button>
+                    <button
+                      type="button"
+                      (click)="printRoute()"
+                      [disabled]="filteredSchedules().length === 0"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-[#D5E3E4] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0B3B3C] transition hover:border-[#0F766E] disabled:opacity-50"
+                    >
+                      <ion-icon name="print-outline" class="text-[15px]" />
+                      <span>{{ lang.t().routeActions.printPdf }}</span>
+                    </button>
                   </div>
 
                   @if (hasUnclearSchedules()) {
@@ -509,6 +549,7 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
 export class RouteTimetablePage implements OnInit {
   readonly lang = inject(LanguageService);
   readonly viewMode = inject(ViewModeService);
+  readonly favorites = inject(FavoritesService);
   private readonly supabase = inject(SupabaseService);
   private readonly whatsapp = inject(WhatsAppShareService);
   private readonly activatedRoute = inject(ActivatedRoute);
@@ -605,8 +646,11 @@ export class RouteTimetablePage implements OnInit {
       gitBranchOutline,
       locationOutline,
       logoWhatsapp,
+      printOutline,
       refreshOutline,
       searchOutline,
+      star,
+      starOutline,
       swapHorizontalOutline,
       timeOutline,
       warningOutline,
@@ -717,5 +761,22 @@ export class RouteTimetablePage implements OnInit {
 
   nextBusCountdown(match: NextBusMatch): string {
     return formatCountdown(match.minutesUntil, this.lang.language(), match.isTomorrow);
+  }
+
+  shareFilteredRoute(): void {
+    const dir = this.directionRecord();
+    if (!dir) return;
+    this.whatsapp.shareRouteTimetable(
+      this.filteredSchedules(),
+      dir,
+      this.getPeriodLabel(this.selectedPeriod()),
+      this.lang.language()
+    );
+  }
+
+  printRoute(): void {
+    if (typeof window !== 'undefined') {
+      window.print();
+    }
   }
 }

@@ -8,6 +8,8 @@ import {
   closeCircleOutline,
   gitBranchOutline,
   searchOutline,
+  star,
+  starOutline,
   swapHorizontalOutline,
   timeOutline,
 } from 'ionicons/icons';
@@ -20,6 +22,7 @@ import {
   ScheduleSource,
   SourceId,
 } from '../../core/models/timetable.models';
+import { FavoritesService } from '../../core/services/favorites.service';
 import { LanguageService } from '../../core/services/language.service';
 import { SupabaseService } from '../../core/services/supabase.service';
 import { ViewModeService } from '../../core/services/view-mode.service';
@@ -165,6 +168,39 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
                     }
                   </div>
                 }
+              </div>
+            </section>
+          }
+
+          <!-- Mobile Favorites Section -->
+          @if (favorites.hasAnyFavorite()) {
+            <section class="w-full min-w-0 px-4 pt-4">
+              <div class="bf-glass-card space-y-2.5 rounded-[16px] border border-amber-200 bg-amber-50/45 p-3.5">
+                <div class="flex items-center gap-1.5">
+                  <ion-icon name="star" class="text-[16px] text-amber-500" />
+                  <h2 class="text-[14px] font-bold text-[#0B3B3C]">
+                    {{ lang.t().favorites.sectionTitle }}
+                  </h2>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  @for (routeId of favorites.favoriteRoutes(); track routeId) {
+                    <a
+                      [routerLink]="['/routes', routeSlug(routeId)]"
+                      class="inline-flex items-center gap-1 rounded-full border border-[#0F766E]/30 bg-white px-2.5 py-1 text-[11px] font-bold text-[#0F766E] no-underline"
+                    >
+                      <ion-icon name="star" class="text-[11px] text-amber-500" />
+                      <span>{{ directionLabel(routeId) }}</span>
+                    </a>
+                  }
+                  @for (bus of favorites.favoriteBuses(); track bus) {
+                    <a
+                      [routerLink]="['/buses', bus]"
+                      class="inline-flex items-center gap-1 rounded-full border border-[#EA580C]/30 bg-white px-2.5 py-1 text-[11px] font-bold text-[#C2410C] no-underline"
+                    >
+                      <span>{{ bus }}</span>
+                    </a>
+                  }
+                </div>
               </div>
             </section>
           }
@@ -436,6 +472,37 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
             </section>
           }
 
+          <!-- PC Favorites Strip -->
+          @if (favorites.hasAnyFavorite()) {
+            <section class="w-full px-8 pt-6 lg:px-[72px]">
+              <div class="mx-auto max-w-[1296px]">
+                <div class="bf-glass-card flex flex-wrap items-center gap-3 rounded-[16px] border border-amber-200 bg-amber-50/50 px-5 py-3.5">
+                  <span class="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#0B3B3C]">
+                    <ion-icon name="star" class="text-[16px] text-amber-500" />
+                    {{ lang.t().favorites.sectionTitle }}:
+                  </span>
+                  @for (routeId of favorites.favoriteRoutes(); track routeId) {
+                    <a
+                      [routerLink]="['/routes', routeSlug(routeId)]"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-[#0F766E]/30 bg-white px-3 py-1 text-xs font-bold text-[#0F766E] no-underline transition hover:border-[#0F766E]"
+                    >
+                      <ion-icon name="star" class="text-[12px] text-amber-500" />
+                      <span>{{ directionLabel(routeId) }}</span>
+                    </a>
+                  }
+                  @for (bus of favorites.favoriteBuses(); track bus) {
+                    <a
+                      [routerLink]="['/buses', bus]"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-[#EA580C]/30 bg-white px-3 py-1 text-xs font-bold text-[#C2410C] no-underline transition hover:border-[#EA580C]"
+                    >
+                      <span>{{ bus }}</span>
+                    </a>
+                  }
+                </div>
+              </div>
+            </section>
+          }
+
           <!-- PC Next Bus Departures Strip -->
           @if (nextBusesByDirection().length > 0) {
             <section class="w-full px-8 pt-7 lg:px-[72px]">
@@ -643,6 +710,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
 export class HomePage implements OnInit {
   readonly lang = inject(LanguageService);
   readonly viewMode = inject(ViewModeService);
+  readonly favorites = inject(FavoritesService);
   private readonly supabase = inject(SupabaseService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly ngZone = inject(NgZone);
@@ -723,6 +791,8 @@ export class HomePage implements OnInit {
       gitBranchOutline,
       swapHorizontalOutline,
       chevronForwardOutline,
+      star,
+      starOutline,
       timeOutline,
     });
 
@@ -784,5 +854,9 @@ export class HomePage implements OnInit {
 
   nextBusCountdown(match: NextBusMatch): string {
     return formatCountdown(match.minutesUntil, this.lang.language(), match.isTomorrow);
+  }
+
+  routeSlug(directionId: RouteDirectionId): string {
+    return this.directions().find((d) => d.id === directionId)?.slug ?? 'towards-wandoor';
   }
 }

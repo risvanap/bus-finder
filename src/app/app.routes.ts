@@ -12,6 +12,11 @@ export const routes: Routes = [
       import('./features/public/route-timetable.page').then((m) => m.RouteTimetablePage),
   },
   {
+    path: 'buses/:name',
+    loadComponent: () =>
+      import('./features/public/bus-trips.page').then((m) => m.BusTripsPage),
+  },
+  {
     path: 'posters',
     loadComponent: () =>
       import('./features/public/posters-archive.page').then((m) => m.PostersArchivePage),

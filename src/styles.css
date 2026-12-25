@@ -94,3 +94,27 @@ body.bf-mobile-preview-body ion-app {
     animation-duration: 0.01ms !important;
   }
 }
+
+@media print {
+  app-page-header,
+  app-mobile-nav,
+  app-page-footer,
+  .bf-no-print {
+    display: none !important;
+  }
+
+  body,
+  ion-content {
+    background: #FFFFFF !important;
+    --background: #FFFFFF !important;
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .bf-glass-card {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    break-inside: avoid;
+  }
+}
