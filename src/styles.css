@@ -194,3 +194,7 @@ html.dark input {
 html.dark input::placeholder {
   color: #8CA8AC !important;
 }
+
+html.dark app-install-prompt .bg-teal-50\/70 {
+  background-color: #0F2D31 !important;
+}

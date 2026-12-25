@@ -5,7 +5,7 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
-const DISMISS_KEY = 'bus_finder_install_dismissed';
+const SESSION_DISMISS_KEY = 'bus_finder_install_dismissed_session';
 
 @Injectable({ providedIn: 'root' })
 export class PwaInstallService {
@@ -14,15 +14,10 @@ export class PwaInstallService {
   private readonly installed = signal<boolean>(this.detectStandalone());
 
   readonly isIos = signal<boolean>(this.detectIos());
-
-  readonly canPromptInstall = computed(() => {
-    if (this.installed() || this.dismissed()) {
-      return false;
-    }
-    return this.deferredPrompt() !== null || this.isIos();
-  });
-
+  readonly isAndroid = signal<boolean>(this.detectAndroid());
   readonly hasNativePrompt = computed(() => this.deferredPrompt() !== null);
+
+  readonly canPromptInstall = computed(() => !this.installed() && !this.dismissed());
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -38,26 +33,31 @@ export class PwaInstallService {
     }
   }
 
-  async promptInstall(): Promise<boolean> {
+  async promptInstall(): Promise<'accepted' | 'dismissed' | 'unavailable'> {
     const evt = this.deferredPrompt();
     if (!evt) {
-      return false;
+      return 'unavailable';
     }
-    await evt.prompt();
-    const choice = await evt.userChoice;
-    this.deferredPrompt.set(null);
-    if (choice.outcome === 'accepted') {
-      this.installed.set(true);
-      return true;
+    try {
+      await evt.prompt();
+      const choice = await evt.userChoice;
+      this.deferredPrompt.set(null);
+      if (choice.outcome === 'accepted') {
+        this.installed.set(true);
+        return 'accepted';
+      }
+      return 'dismissed';
+    } catch {
+      this.deferredPrompt.set(null);
+      return 'unavailable';
     }
-    return false;
   }
 
   dismiss(): void {
     this.dismissed.set(true);
-    if (typeof localStorage !== 'undefined') {
+    if (typeof sessionStorage !== 'undefined') {
       try {
-        localStorage.setItem(DISMISS_KEY, '1');
+        sessionStorage.setItem(SESSION_DISMISS_KEY, '1');
       } catch {
         // Ignore storage errors
       }
@@ -65,9 +65,9 @@ export class PwaInstallService {
   }
 
   private loadDismissed(): boolean {
-    if (typeof localStorage === 'undefined') return false;
+    if (typeof sessionStorage === 'undefined') return false;
     try {
-      return localStorage.getItem(DISMISS_KEY) === '1';
+      return sessionStorage.getItem(SESSION_DISMISS_KEY) === '1';
     } catch {
       return false;
     }
@@ -85,5 +85,10 @@ export class PwaInstallService {
   private detectIos(): boolean {
     if (typeof window === 'undefined') return false;
     return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  }
+
+  private detectAndroid(): boolean {
+    if (typeof window === 'undefined') return false;
+    return /android/i.test(window.navigator.userAgent);
   }
 }

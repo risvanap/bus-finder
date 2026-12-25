@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { filter } from 'rxjs';
+import { PwaInstallService } from './core/services/pwa-install.service';
 
 @Component({
   selector: 'app-root',
@@ -14,6 +15,8 @@ import { filter } from 'rxjs';
 export class App {
   private readonly swUpdate = inject(SwUpdate, { optional: true });
   private readonly destroyRef = inject(DestroyRef);
+  // Instantiate eagerly so beforeinstallprompt is never missed before lazy routes load
+  private readonly _pwaInstall = inject(PwaInstallService);
 
   constructor() {
     if (this.swUpdate?.isEnabled) {
