@@ -34,6 +34,7 @@ import {
 import { NextBusMatch, findNextBus, formatCountdown } from '../../core/utils/next-bus.util';
 import { BusDetailModalComponent } from '../../shared/components/bus-detail-modal.component';
 import { BusPhotoBadgeComponent } from '../../shared/components/bus-photo-badge.component';
+import { InstallPromptComponent } from '../../shared/components/install-prompt.component';
 import { MobileNavComponent } from '../../shared/components/mobile-nav.component';
 import { PageFooterComponent } from '../../shared/components/page-footer.component';
 import { PageHeaderComponent } from '../../shared/components/page-header.component';
@@ -51,12 +52,14 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
     PageFooterComponent,
     BusDetailModalComponent,
     BusPhotoBadgeComponent,
+    InstallPromptComponent,
     MobileNavComponent,
   ],
   template: `
     <app-page-header />
 
     <ion-content>
+      <app-install-prompt />
       @if (viewMode.isMobileView()) {
         <!-- DEDICATED MOBILE APP HOME VIEW -->
         <div class="flex min-h-full w-full max-w-full min-w-0 flex-col overflow-x-hidden pb-24">

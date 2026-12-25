@@ -118,3 +118,79 @@ body.bf-mobile-preview-body ion-app {
     break-inside: avoid;
   }
 }
+
+/* Dark Mode Theme Palette */
+html.dark {
+  --surface-background: #07191B;
+  --surface-default: #0F2629;
+  --surface-selected: #14363A;
+  --stroke-subtle: #1E3E42;
+  --text-primary: #E6F4F1;
+  --text-secondary: #9CB6B9;
+  --ion-background-color: #07191B;
+  --ion-text-color: #E6F4F1;
+  color-scheme: dark;
+}
+
+html.dark body {
+  background:
+    linear-gradient(180deg, rgba(7, 25, 27, 0.90) 0%, rgba(10, 29, 32, 0.94) 55%, rgba(7, 25, 27, 0.97) 100%),
+    url('/assets/images/bus-hero-bg.jpg') center / cover fixed no-repeat;
+  color: #E6F4F1;
+}
+
+html.dark ion-content {
+  --background:
+    linear-gradient(180deg, rgba(7, 25, 27, 0.90) 0%, rgba(10, 29, 32, 0.94) 55%, rgba(7, 25, 27, 0.97) 100%),
+    url('/assets/images/bus-hero-bg.jpg') center / cover fixed no-repeat;
+  --color: #E6F4F1;
+}
+
+html.dark ion-header {
+  border-color: #1E3E42 !important;
+}
+
+html.dark ion-toolbar {
+  --background: rgba(11, 31, 34, 0.96) !important;
+  --color: #E6F4F1 !important;
+}
+
+html.dark .bf-glass-card {
+  background: rgba(15, 38, 41, 0.94);
+  border-color: #1E3E42;
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.55);
+}
+
+html.dark app-mobile-nav nav,
+html.dark app-page-footer footer {
+  background: rgba(11, 31, 34, 0.96) !important;
+  border-color: #1E3E42 !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90 {
+  background-color: #122E32 !important;
+}
+
+html.dark .border-\[\#D5E3E4\],
+html.dark .border-\[\#E6EFF0\] {
+  border-color: #1E3E42 !important;
+}
+
+html.dark .text-\[\#0B3B3C\],
+html.dark .text-\[\#142429\] {
+  color: #E6F4F1 !important;
+}
+
+html.dark .text-\[\#4B6066\] {
+  color: #A4BFC2 !important;
+}
+
+html.dark input {
+  color: #E6F4F1 !important;
+}
+
+html.dark input::placeholder {
+  color: #8CA8AC !important;
+}

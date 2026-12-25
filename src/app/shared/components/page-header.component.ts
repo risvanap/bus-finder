@@ -14,9 +14,12 @@ import {
   arrowForwardOutline,
   desktopOutline,
   languageOutline,
+  moonOutline,
   phonePortraitOutline,
+  sunnyOutline,
 } from 'ionicons/icons';
 import { LanguageService } from '../../core/services/language.service';
+import { ThemeService } from '../../core/services/theme.service';
 import { ViewModeService } from '../../core/services/view-mode.service';
 
 @Component({
@@ -161,6 +164,16 @@ import { ViewModeService } from '../../core/services/view-mode.service';
             </span>
           </ion-button>
 
+          <button
+            type="button"
+            (click)="theme.toggleTheme()"
+            [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+            [attr.title]="theme.isDark() ? 'Light Mode' : 'Dark Mode'"
+            class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D5E3E4] bg-white text-[#0B3B3C] transition hover:border-[#0F766E]"
+          >
+            <ion-icon [name]="theme.isDark() ? 'sunny-outline' : 'moon-outline'" class="text-[16px]" />
+          </button>
+
           @if (viewMode.isDesktopView()) {
             <a
               routerLink="/admin/login"
@@ -178,6 +191,7 @@ import { ViewModeService } from '../../core/services/view-mode.service';
 export class PageHeaderComponent {
   readonly lang = inject(LanguageService);
   readonly viewMode = inject(ViewModeService);
+  readonly theme = inject(ThemeService);
 
   @Input() showBack = false;
   @Input() backHref = '/';
@@ -188,6 +202,8 @@ export class PageHeaderComponent {
       arrowForwardOutline,
       phonePortraitOutline,
       desktopOutline,
+      moonOutline,
+      sunnyOutline,
     });
   }
 }
