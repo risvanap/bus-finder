@@ -66,7 +66,7 @@ describe('Mobile View Rendering (375px)', () => {
     const host: HTMLElement = fixture.nativeElement;
     expect(host.textContent).toContain('ബസ് ഫൈൻഡറിലേക്ക് സ്വാഗതം');
     expect(host.querySelectorAll('app-mobile-nav nav a').length).toBe(4);
-    expect(host.querySelector('app-page-footer footer')).toBeNull();
+    expect(host.querySelector('app-page-footer footer')?.textContent).toContain('Rishvan A P');
 
     // Test mobile search displaying enlarged single-line windshield bus badge
     fixture.componentInstance.heroSearch.set('ബിസ്മില്ല');

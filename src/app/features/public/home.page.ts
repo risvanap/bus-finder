@@ -7,6 +7,7 @@ import {
   chevronForwardOutline,
   closeCircleOutline,
   gitBranchOutline,
+  qrCodeOutline,
   searchOutline,
   star,
   starOutline,
@@ -67,7 +68,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
       <app-install-prompt />
       @if (viewMode.isMobileView()) {
         <!-- DEDICATED MOBILE APP HOME VIEW -->
-        <div class="flex min-h-full w-full max-w-full min-w-0 flex-col overflow-x-hidden pb-24">
+        <div class="flex min-h-full w-full max-w-full min-w-0 flex-col overflow-x-hidden">
           <!-- Mobile Top Bus Visual Showcase (unobstructed BISMILLAH bus) -->
           <section class="w-full min-w-0 px-4 pt-3.5">
             <div
@@ -358,6 +359,33 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
               </div>
             </article>
           </section>
+
+          <!-- Mobile QR Code Poster Link (Home only) -->
+          <section class="px-4 pt-3">
+            <a
+              routerLink="/qr-poster"
+              class="bf-glass-card flex items-center justify-between gap-3 rounded-[14px] border border-[#D5E3E4] px-4 py-3 no-underline transition active:scale-[0.99]"
+            >
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-teal-50 text-[#0F766E]">
+                  <ion-icon name="qr-code-outline" class="text-[19px]" />
+                </span>
+                <div class="min-w-0">
+                  <p class="truncate text-[13px] font-bold text-[#0B3B3C]">
+                    {{ lang.t().qrPoster.pageTitle }}
+                  </p>
+                  <p class="truncate text-[11px] text-[#4B6066]">
+                    {{ lang.t().qrPoster.subheadline }}
+                  </p>
+                </div>
+              </div>
+              <ion-icon name="chevron-forward-outline" class="shrink-0 text-[16px] text-[#4B6066]" />
+            </a>
+          </section>
+
+          <div class="mt-4">
+            <app-page-footer />
+          </div>
         </div>
       } @else {
         <!-- DEDICATED PC WEBSITE HOME VIEW -->
@@ -699,6 +727,34 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
             </div>
           </section>
 
+          <!-- PC QR Code Poster Link (Home only) -->
+          <section class="w-full px-8 pb-8 lg:px-[72px]">
+            <div class="mx-auto max-w-[1296px]">
+              <a
+                routerLink="/qr-poster"
+                class="bf-glass-card flex items-center justify-between gap-4 rounded-[16px] border border-[#D5E3E4] px-6 py-4 no-underline transition hover:border-[#0F766E]"
+              >
+                <div class="flex items-center gap-4">
+                  <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-teal-50 text-[#0F766E]">
+                    <ion-icon name="qr-code-outline" class="text-[22px]" />
+                  </span>
+                  <div>
+                    <p class="text-[16px] font-bold text-[#0B3B3C]">
+                      {{ lang.t().qrPoster.pageTitle }}
+                    </p>
+                    <p class="text-[13px] text-[#4B6066]">
+                      {{ lang.t().qrPoster.subheadline }}
+                    </p>
+                  </div>
+                </div>
+                <span class="inline-flex shrink-0 items-center gap-1.5 rounded-[10px] bg-[#0B3B3C] px-4 py-2 text-[12px] font-bold text-white">
+                  <span>{{ lang.t().qrPoster.linkLabel }}</span>
+                  <ion-icon name="chevron-forward-outline" class="text-[15px]" />
+                </span>
+              </a>
+            </div>
+          </section>
+
           <app-page-footer />
         </div>
       }
@@ -797,6 +853,7 @@ export class HomePage implements OnInit {
       searchOutline,
       closeCircleOutline,
       gitBranchOutline,
+      qrCodeOutline,
       swapHorizontalOutline,
       chevronForwardOutline,
       star,
