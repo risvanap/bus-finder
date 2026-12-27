@@ -120,6 +120,13 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
               </a>
             </article>
           </div>
+
+          <section class="bf-glass-card flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[#D5E3E4] px-5 py-3.5 text-[13px]">
+            <span class="font-medium text-[#4B6066]">
+              {{ lang.language() === 'ml' ? 'ഡെവലപ്പർ' : 'Developed by' }}
+            </span>
+            <span class="font-bold text-[#0B3B3C]">Rishvan A P</span>
+          </section>
         </main>
 
         <app-page-footer />

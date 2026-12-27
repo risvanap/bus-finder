@@ -24,7 +24,7 @@ import { ViewModeService } from '../../core/services/view-mode.service';
               </span>
             </div>
           </div>
-          <div class="flex items-center gap-4">
+          <div class="flex flex-wrap items-center gap-4">
             <a
               routerLink="/qr-poster"
               class="text-[12px] font-semibold text-[#0F766E] no-underline hover:underline"
@@ -32,7 +32,8 @@ import { ViewModeService } from '../../core/services/view-mode.service';
               {{ lang.t().qrPoster.linkLabel }}
             </a>
             <p class="text-[12px] font-medium text-[#4B6066]">
-              {{ lang.t().nav.footerNote }}
+              {{ lang.language() === 'ml' ? 'ഡെവലപ്പർ: ' : 'Developed by ' }}
+              <span class="font-bold text-[#0B3B3C]">Rishvan A P</span>
             </p>
           </div>
         </div>

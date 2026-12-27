@@ -165,7 +165,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
 
             <!-- Footer Strip -->
             <div class="bg-[#0B3B3C] px-6 py-3 text-center text-[12px] font-semibold text-teal-50">
-              https://bus-finder-steel.vercel.app
+              https://bus-finder-steel.vercel.app &nbsp;•&nbsp; Developed by Rishvan A P
             </div>
           </article>
         </main>
