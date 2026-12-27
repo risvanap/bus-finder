@@ -11,41 +11,41 @@ import { SupabaseService } from '../../core/services/supabase.service';
   standalone: true,
   imports: [RouterLink, RouterLinkActive, IonIcon],
   template: `
-    <div class="border-b border-[#D8E2EF] bg-white">
+    <div class="bf-admin-subnav border-b border-[#D5E3E4] bg-white/95 backdrop-blur-md">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <nav class="flex flex-wrap items-center gap-1.5" aria-label="Admin sections">
           <a
             routerLink="/admin/dashboard"
-            routerLinkActive="bg-[#E9F0FF] text-[#155EEF]"
-            class="rounded-[9px] px-3 py-1.5 text-xs font-semibold text-[#50627A] no-underline transition hover:bg-slate-100 sm:text-sm"
+            routerLinkActive="bg-teal-50 text-[#0F766E] border border-teal-200"
+            class="rounded-[9px] px-3 py-1.5 text-xs font-semibold text-[#4B6066] no-underline transition hover:bg-teal-50/60 hover:text-[#0B3B3C] sm:text-sm"
           >
             {{ lang.t().admin.dashboardTitle }}
           </a>
           <a
             routerLink="/admin/entries"
-            routerLinkActive="bg-[#E9F0FF] text-[#155EEF]"
-            class="rounded-[9px] px-3 py-1.5 text-xs font-semibold text-[#50627A] no-underline transition hover:bg-slate-100 sm:text-sm"
+            routerLinkActive="bg-teal-50 text-[#0F766E] border border-teal-200"
+            class="rounded-[9px] px-3 py-1.5 text-xs font-semibold text-[#4B6066] no-underline transition hover:bg-teal-50/60 hover:text-[#0B3B3C] sm:text-sm"
           >
             {{ lang.t().admin.entriesTitle }}
           </a>
           <a
             routerLink="/admin/buses"
-            routerLinkActive="bg-[#E9F0FF] text-[#155EEF]"
-            class="rounded-[9px] px-3 py-1.5 text-xs font-semibold text-[#50627A] no-underline transition hover:bg-slate-100 sm:text-sm"
+            routerLinkActive="bg-teal-50 text-[#0F766E] border border-teal-200"
+            class="rounded-[9px] px-3 py-1.5 text-xs font-semibold text-[#4B6066] no-underline transition hover:bg-teal-50/60 hover:text-[#0B3B3C] sm:text-sm"
           >
             {{ lang.t().admin.busOperatorsTitle }}
           </a>
           <a
             routerLink="/admin/verify"
-            routerLinkActive="bg-[#E9F0FF] text-[#155EEF]"
-            class="rounded-[9px] px-3 py-1.5 text-xs font-semibold text-[#50627A] no-underline transition hover:bg-slate-100 sm:text-sm"
+            routerLinkActive="bg-teal-50 text-[#0F766E] border border-teal-200"
+            class="rounded-[9px] px-3 py-1.5 text-xs font-semibold text-[#4B6066] no-underline transition hover:bg-teal-50/60 hover:text-[#0B3B3C] sm:text-sm"
           >
             {{ lang.t().admin.verifyQueueTitle }}
           </a>
           <a
             routerLink="/admin/audit-log"
-            routerLinkActive="bg-[#E9F0FF] text-[#155EEF]"
-            class="rounded-[9px] px-3 py-1.5 text-xs font-semibold text-[#50627A] no-underline transition hover:bg-slate-100 sm:text-sm"
+            routerLinkActive="bg-teal-50 text-[#0F766E] border border-teal-200"
+            class="rounded-[9px] px-3 py-1.5 text-xs font-semibold text-[#4B6066] no-underline transition hover:bg-teal-50/60 hover:text-[#0B3B3C] sm:text-sm"
           >
             {{ lang.t().admin.auditLogTitle }}
           </a>
@@ -54,7 +54,7 @@ import { SupabaseService } from '../../core/services/supabase.service';
         <div class="flex items-center gap-2.5">
           <a
             routerLink="/"
-            class="hidden items-center gap-1 rounded-[9px] border border-[#D8E2EF] px-3 py-1.5 text-xs font-semibold text-[#102D50] no-underline hover:border-[#155EEF] sm:inline-flex"
+            class="hidden items-center gap-1 rounded-[9px] border border-[#D5E3E4] px-3 py-1.5 text-xs font-semibold text-[#0B3B3C] no-underline transition hover:border-[#0F766E] sm:inline-flex"
           >
             <span>Public site</span>
             <ion-icon name="arrow-forward-outline" class="text-sm" />
@@ -62,7 +62,7 @@ import { SupabaseService } from '../../core/services/supabase.service';
           <button
             type="button"
             (click)="logout()"
-            class="inline-flex items-center gap-1.5 rounded-[9px] border border-[#D8E2EF] bg-white px-3 py-1.5 text-xs font-semibold text-[#102D50] transition hover:border-rose-300 hover:text-rose-800"
+            class="inline-flex items-center gap-1.5 rounded-[9px] border border-[#D5E3E4] bg-white px-3 py-1.5 text-xs font-semibold text-[#0B3B3C] transition hover:border-rose-300 hover:text-rose-800"
           >
             <ion-icon name="log-out-outline" class="text-sm" />
             {{ lang.t().admin.signOut }}

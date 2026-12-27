@@ -1,14 +1,16 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
 import { ViewModeService } from '../../core/services/view-mode.service';
 
 @Component({
   selector: 'app-page-footer',
   standalone: true,
+  imports: [RouterLink],
   template: `
     @if (viewMode.isDesktopView()) {
       <footer class="border-t border-[#D5E3E4] bg-white/95 backdrop-blur-md">
-        <div class="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 lg:px-[72px]">
+        <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-6 py-5 lg:px-[72px]">
           <div class="flex items-center gap-[10px]">
             <img
               src="assets/images/bus-thumb.jpg"
@@ -22,9 +24,17 @@ import { ViewModeService } from '../../core/services/view-mode.service';
               </span>
             </div>
           </div>
-          <p class="text-[12px] font-medium text-[#4B6066]">
-            {{ lang.t().nav.footerNote }}
-          </p>
+          <div class="flex items-center gap-4">
+            <a
+              routerLink="/qr-poster"
+              class="text-[12px] font-semibold text-[#0F766E] no-underline hover:underline"
+            >
+              {{ lang.t().qrPoster.linkLabel }}
+            </a>
+            <p class="text-[12px] font-medium text-[#4B6066]">
+              {{ lang.t().nav.footerNote }}
+            </p>
+          </div>
         </div>
       </footer>
     }

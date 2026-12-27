@@ -49,6 +49,26 @@ export interface AppTranslation {
     shareRouteWhatsApp: string;
     printPdf: string;
   };
+  feedback: {
+    reportTimingChange: string;
+    reportShort: string;
+    aboutCardTitle: string;
+    aboutCardBody: string;
+  };
+  qrPoster: {
+    linkLabel: string;
+    pageTitle: string;
+    headline: string;
+    subheadline: string;
+    scanHint: string;
+    printButton: string;
+    downloadButton: string;
+    shareButton: string;
+    step1: string;
+    step2: string;
+    step3: string;
+    routesTitle: string;
+  };
   disclaimer: {
     globalTitle: string;
     globalBody: string;
@@ -247,6 +267,27 @@ export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
     routeActions: {
       shareRouteWhatsApp: 'Share list on WhatsApp',
       printPdf: 'Print / PDF',
+    },
+    feedback: {
+      reportTimingChange: 'Time changed? Report it',
+      reportShort: 'Time changed?',
+      aboutCardTitle: 'Report a Timing Change',
+      aboutCardBody:
+        'Noticed a bus running at a different time? Send a quick WhatsApp message to help keep the timetable updated.',
+    },
+    qrPoster: {
+      linkLabel: 'QR Code Poster',
+      pageTitle: 'Bus Stop QR Poster',
+      headline: 'Bus Timings on Your Phone!',
+      subheadline: 'Scan this QR code to check the next bus instantly',
+      scanHint: 'Point your phone camera at the QR code',
+      printButton: 'Print / Save PDF',
+      downloadButton: 'Download QR (PNG)',
+      shareButton: 'Share on WhatsApp',
+      step1: 'Open Camera',
+      step2: 'Scan QR Code',
+      step3: 'View Timings',
+      routesTitle: 'Available Directions',
     },
     disclaimer: {
       globalTitle: 'Current Local Bus Timetable',
@@ -458,6 +499,27 @@ export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
     routeActions: {
       shareRouteWhatsApp: 'ലിസ്റ്റ് WhatsApp-ൽ ഷെയർ',
       printPdf: 'പ്രിന്റ് / PDF',
+    },
+    feedback: {
+      reportTimingChange: 'സമയം മാറിയോ? അറിയിക്കുക',
+      reportShort: 'സമയം മാറിയോ?',
+      aboutCardTitle: 'സമയം മാറിയോ? അറിയിക്കുക',
+      aboutCardBody:
+        'ഏതെങ്കിലും ബസിന്റെ സമയം മാറിയിട്ടുണ്ടെങ്കിൽ ഒറ്റ ക്ലിക്കിൽ WhatsApp-ൽ അറിയിക്കാം — സമയക്രമം കൃത്യമായി അപ്‌ഡേറ്റ് ചെയ്യാൻ ഇത് സഹായിക്കും.',
+    },
+    qrPoster: {
+      linkLabel: 'QR Code പോസ്റ്റർ',
+      pageTitle: 'ബസ് സ്റ്റോപ്പ് QR പോസ്റ്റർ',
+      headline: 'ബസ് സമയങ്ങൾ ഇനി ഫോണിൽ!',
+      subheadline: 'ക്യു.ആർ കോഡ് സ്കാൻ ചെയ്യൂ — അടുത്ത ബസ് എപ്പോഴെന്ന് അറിയാം',
+      scanHint: 'ഫോൺ ക്യാമറ ഈ QR കോഡിലേക്ക് കാണിക്കൂ',
+      printButton: 'പ്രിന്റ് / PDF സേവ്',
+      downloadButton: 'QR ഡൗൺലോഡ് (PNG)',
+      shareButton: 'WhatsApp-ൽ ഷെയർ',
+      step1: 'ക്യാമറ തുറക്കുക',
+      step2: 'QR സ്കാൻ ചെയ്യുക',
+      step3: 'സമയം കാണുക',
+      routesTitle: 'ലഭ്യമായ റൂട്ടുകൾ',
     },
     disclaimer: {
       globalTitle: 'നിലവിലുള്ള പ്രാദേശിക ബസ് സമയക്രമം',

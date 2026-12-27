@@ -34,16 +34,16 @@ import { AdminSubnavComponent } from './admin-subnav.component';
 
       <main class="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
         <!-- Add / Edit Schedule Form -->
-        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <section class="rounded-2xl border border-[#D5E3E4] bg-white p-5 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h1 class="text-lg font-bold text-[#172033]">
+            <h1 class="text-lg font-bold text-[#0B3B3C]">
               {{ editingSchedule() ? lang.t().admin.editEntryTitle : lang.t().admin.addEntryTitle }}
             </h1>
             @if (editingSchedule()) {
               <button
                 type="button"
                 (click)="cancelEdit()"
-                class="text-xs font-semibold text-[#155EEF] hover:underline"
+                class="text-xs font-semibold text-[#0F766E] hover:underline"
               >
                 {{ lang.t().admin.cancelEdit }}
               </button>
@@ -70,7 +70,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 name="route_direction_id"
                 [(ngModel)]="directionId"
                 required
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-[#172033]"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm text-[#0B3B3C]"
               >
                 @for (dir of fixedDirections; track dir.id) {
                   <option [value]="dir.id">
@@ -88,7 +88,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 name="bus_operator_id"
                 [(ngModel)]="busOperatorId"
                 (ngModelChange)="onOperatorSelected($event)"
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-[#172033]"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm text-[#0B3B3C]"
               >
                 <option value="">{{ lang.t().admin.noOperatorLinked }}</option>
                 @for (op of operators(); track op.id) {
@@ -109,7 +109,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 [(ngModel)]="rawTimeText"
                 required
                 placeholder="e.g. 07:15 AM"
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm"
               />
             </div>
 
@@ -121,7 +121,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 type="time"
                 name="departure_time"
                 [(ngModel)]="departureTime"
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm"
               />
             </div>
 
@@ -133,7 +133,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 type="text"
                 name="bus_name_en"
                 [(ngModel)]="busNameEn"
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm"
               />
             </div>
 
@@ -145,7 +145,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 type="text"
                 name="bus_name_ml"
                 [(ngModel)]="busNameMl"
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm"
               />
             </div>
 
@@ -158,7 +158,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 name="raw_poster_text"
                 [(ngModel)]="rawPosterText"
                 required
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm"
               />
             </div>
 
@@ -170,7 +170,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 type="text"
                 name="poster_row_reference"
                 [(ngModel)]="posterRowRef"
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm"
               />
             </div>
 
@@ -182,7 +182,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 type="text"
                 name="service_note_en"
                 [(ngModel)]="serviceNoteEn"
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm"
               />
             </div>
 
@@ -194,7 +194,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 type="text"
                 name="service_note_ml"
                 [(ngModel)]="serviceNoteMl"
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm"
               />
             </div>
 
@@ -205,7 +205,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
               <select
                 name="verification_status"
                 [(ngModel)]="verificationStatus"
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm"
               >
                 <option value="unverified">{{ lang.t().verification.unverified }}</option>
                 <option value="verified">{{ lang.t().verification.verified }}</option>
@@ -246,7 +246,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 type="checkbox"
                 name="is_active"
                 [(ngModel)]="isActive"
-                class="h-4 w-4 rounded border-slate-300"
+                class="h-4 w-4 rounded border-[#D5E3E4]"
               />
               <label for="is_active" class="text-xs font-semibold text-slate-700">
                 {{ lang.t().admin.publishEntry }}
@@ -267,8 +267,8 @@ import { AdminSubnavComponent } from './admin-subnav.component';
         </section>
 
         <!-- Schedules Table with Edit / Activate-Deactivate / Delete Controls -->
-        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <h2 class="text-base font-bold text-[#172033]">{{ lang.t().admin.entriesTitle }}</h2>
+        <section class="rounded-2xl border border-[#D5E3E4] bg-white p-5 shadow-xs">
+          <h2 class="text-base font-bold text-[#0B3B3C]">{{ lang.t().admin.entriesTitle }}</h2>
 
           @if (loading()) {
             <div class="flex items-center justify-center py-8 text-slate-500">
@@ -281,7 +281,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
             <div class="mt-4 overflow-x-auto">
               <table class="w-full border-collapse text-left text-xs sm:text-sm">
                 <thead>
-                  <tr class="border-b border-slate-200 text-slate-500">
+                  <tr class="border-b border-[#D5E3E4] text-slate-500">
                     <th class="py-2 pr-3">Direction</th>
                     <th class="py-2 pr-3">Time</th>
                     <th class="py-2 pr-3">Bus</th>
@@ -296,10 +296,10 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                       <td class="py-2.5 pr-3 text-xs font-medium text-slate-700">
                         {{ directionLabel(item.route_direction_id) }}
                       </td>
-                      <td class="bf-time py-2.5 pr-3 font-bold text-[#172033]">
+                      <td class="bf-time py-2.5 pr-3 font-bold text-[#0B3B3C]">
                         {{ item.raw_time_text }}
                       </td>
-                      <td class="py-2.5 pr-3 text-[#172033]">
+                      <td class="py-2.5 pr-3 text-[#0B3B3C]">
                         {{ lang.pick(item.bus_name_en, item.bus_name_ml) || item.raw_poster_text }}
                       </td>
                       <td class="py-2.5 pr-3">
@@ -322,7 +322,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                           <button
                             type="button"
                             (click)="toggleActive(item)"
-                            class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                            class="rounded-lg border border-[#D5E3E4] px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
                           >
                             {{
                               item.is_active
@@ -333,7 +333,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                           <button
                             type="button"
                             (click)="startEdit(item)"
-                            class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-[#155EEF] hover:border-[#155EEF] hover:bg-blue-50"
+                            class="rounded-lg border border-[#D5E3E4] px-2.5 py-1 text-xs font-semibold text-[#0F766E] hover:border-[#0F766E] hover:bg-blue-50"
                           >
                             {{ lang.t().admin.editAction }}
                           </button>

@@ -2,8 +2,15 @@ import { Injectable } from '@angular/core';
 import { AppLanguage } from '../i18n/translations';
 import { BusSchedule, RouteDirection, ScheduleSource } from '../models/timetable.models';
 
+/**
+ * Optional WhatsApp number (country code + digits, e.g. '919876543210') for direct
+ * timing-change feedback reports. Leave empty to open WhatsApp's share picker.
+ */
+export const FEEDBACK_WHATSAPP_NUMBER = '';
+
 @Injectable({ providedIn: 'root' })
 export class WhatsAppShareService {
+  private readonly siteUrl = 'https://bus-finder-steel.vercel.app';
   buildScheduleShareText(
     schedule: BusSchedule,
     direction: RouteDirection | null,
@@ -89,8 +96,69 @@ export class WhatsAppShareService {
     return [...header, ...rows, ...footer].join('\n');
   }
 
-  buildWhatsAppUrl(message: string): string {
+  buildWhatsAppUrl(message: string, phoneNumber?: string): string {
+    const cleaned = (phoneNumber ?? '').replace(/\D/g, '');
+    if (cleaned.length >= 8) {
+      return `https://wa.me/${cleaned}?text=${encodeURIComponent(message)}`;
+    }
     return `https://wa.me/?text=${encodeURIComponent(message)}`;
+  }
+
+  buildTimingFeedbackText(
+    schedule: BusSchedule | null,
+    direction: RouteDirection | null,
+    language: AppLanguage
+  ): string {
+    const directionLabel = direction
+      ? language === 'ml'
+        ? direction.direction_label_ml
+        : direction.direction_label_en
+      : '';
+
+    if (language === 'ml') {
+      const lines = ['ബസ് ഫൈൻഡർ — സമയമാറ്റം അറിയിക്കുന്നു'];
+      if (directionLabel) lines.push(`ദിശ: ${directionLabel}`);
+      if (schedule) {
+        const busName = schedule.bus_name_ml || schedule.bus_name_en || schedule.raw_poster_text;
+        lines.push(`ബസ്: ${busName}`);
+        lines.push(`ഇപ്പോൾ കാണുന്ന സമയം: ${schedule.raw_time_text}`);
+      }
+      lines.push('പുതിയ സമയം / വിവരം: ');
+      return lines.join('\n');
+    }
+
+    const lines = ['BUS FINDER — Timing Change Report'];
+    if (directionLabel) lines.push(`Direction: ${directionLabel}`);
+    if (schedule) {
+      const busName = schedule.bus_name_en || schedule.bus_name_ml || schedule.raw_poster_text;
+      lines.push(`Bus: ${busName}`);
+      lines.push(`Currently listed time: ${schedule.raw_time_text}`);
+    }
+    lines.push('Updated time / details: ');
+    return lines.join('\n');
+  }
+
+  reportTimingChange(
+    schedule: BusSchedule | null,
+    direction: RouteDirection | null,
+    language: AppLanguage
+  ): void {
+    const text = this.buildTimingFeedbackText(schedule, direction, language);
+    const url = this.buildWhatsAppUrl(text, FEEDBACK_WHATSAPP_NUMBER);
+    if (typeof window !== 'undefined') {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  }
+
+  shareSitePoster(language: AppLanguage): void {
+    const message =
+      language === 'ml'
+        ? `ബസ് സമയങ്ങൾ ഇനി ഫോണിൽ! 🚌\nകയറ്റം, വണ്ടൂർ, പൂക്കോട്ടുംപാടം, പാലാമഠം ബസ് സമയങ്ങളും ഇനി വരുന്ന ബസും അറിയാൻ:\n${this.siteUrl}`
+        : `Bus timings on your phone! 🚌\nCheck Kayattam, Wandoor, Pookkottupadam & Palamadam timings and next bus:\n${this.siteUrl}`;
+    const url = this.buildWhatsAppUrl(message);
+    if (typeof window !== 'undefined') {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
   }
 
   shareSchedule(

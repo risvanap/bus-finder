@@ -19,9 +19,9 @@ import { AdminSubnavComponent } from './admin-subnav.component';
 
       <main class="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6">
         <!-- Add / Edit Bus Name Form -->
-        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <section class="rounded-2xl border border-[#D5E3E4] bg-white p-5 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h1 class="text-lg font-bold text-[#172033]">
+            <h1 class="text-lg font-bold text-[#0B3B3C]">
               {{
                 editingOperator()
                   ? lang.t().admin.editOperatorTitle
@@ -32,7 +32,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
               <button
                 type="button"
                 (click)="cancelEdit()"
-                class="text-xs font-semibold text-[#155EEF] hover:underline"
+                class="text-xs font-semibold text-[#0F766E] hover:underline"
               >
                 {{ lang.t().admin.cancelEdit }}
               </button>
@@ -60,7 +60,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 name="name_en"
                 [(ngModel)]="nameEn"
                 required
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm"
               />
             </div>
 
@@ -72,7 +72,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 type="text"
                 name="name_ml"
                 [(ngModel)]="nameMl"
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm"
               />
             </div>
 
@@ -85,7 +85,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 name="raw_poster_name"
                 [(ngModel)]="rawPosterName"
                 required
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm"
               />
             </div>
 
@@ -97,7 +97,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 type="text"
                 name="notes_en"
                 [(ngModel)]="notesEn"
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm"
               />
             </div>
 
@@ -109,7 +109,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 type="text"
                 name="notes_ml"
                 [(ngModel)]="notesMl"
-                class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                class="mt-1 w-full rounded-lg border border-[#D5E3E4] px-3 py-2 text-sm"
               />
             </div>
 
@@ -119,7 +119,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 type="checkbox"
                 name="is_active"
                 [(ngModel)]="isActive"
-                class="h-4 w-4 rounded border-slate-300"
+                class="h-4 w-4 rounded border-[#D5E3E4]"
               />
               <label for="op_active" class="text-xs font-semibold text-slate-700">
                 {{ lang.t().admin.activeStatus }}
@@ -140,8 +140,8 @@ import { AdminSubnavComponent } from './admin-subnav.component';
         </section>
 
         <!-- Operators Table -->
-        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <h2 class="text-base font-bold text-[#172033]">{{ lang.t().admin.busOperatorsTitle }}</h2>
+        <section class="rounded-2xl border border-[#D5E3E4] bg-white p-5 shadow-xs">
+          <h2 class="text-base font-bold text-[#0B3B3C]">{{ lang.t().admin.busOperatorsTitle }}</h2>
 
           @if (loading()) {
             <div class="flex items-center justify-center py-8 text-slate-500">
@@ -154,7 +154,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
             <div class="mt-4 overflow-x-auto">
               <table class="w-full border-collapse text-left text-xs sm:text-sm">
                 <thead>
-                  <tr class="border-b border-slate-200 text-slate-500">
+                  <tr class="border-b border-[#D5E3E4] text-slate-500">
                     <th class="py-2 pr-3">Bus Name</th>
                     <th class="py-2 pr-3">Poster Text</th>
                     <th class="py-2 pr-3">Status</th>
@@ -164,7 +164,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 <tbody>
                   @for (op of operators(); track op.id) {
                     <tr class="border-b border-slate-100">
-                      <td class="py-2.5 pr-3 font-semibold text-[#172033]">
+                      <td class="py-2.5 pr-3 font-semibold text-[#0B3B3C]">
                         {{ lang.pick(op.name_en, op.name_ml) }}
                       </td>
                       <td class="py-2.5 pr-3 text-xs text-slate-600">
@@ -187,7 +187,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                           <button
                             type="button"
                             (click)="startEdit(op)"
-                            class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-[#155EEF] hover:border-[#155EEF] hover:bg-blue-50"
+                            class="rounded-lg border border-[#D5E3E4] px-2.5 py-1 text-xs font-semibold text-[#0F766E] hover:border-[#0F766E] hover:bg-blue-50"
                           >
                             {{ lang.t().admin.editAction }}
                           </button>

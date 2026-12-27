@@ -21,23 +21,23 @@ import { AdminSubnavComponent } from './admin-subnav.component';
   template: `
     <app-page-header [showBack]="true" backHref="/" />
 
-    <ion-content style="--background: #F1F5F9;">
+    <ion-content>
       <app-admin-subnav />
 
       <main class="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
         <header class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p class="text-[11px] font-bold uppercase tracking-wide text-[#155EEF]">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#EA580C]">
               TIMETABLE MANAGEMENT
             </p>
-            <h1 class="mt-0.5 text-[28px] font-bold tracking-[-0.02em] text-[#102D50]">
+            <h1 class="mt-0.5 text-[28px] font-bold tracking-[-0.02em] text-[#0B3B3C]">
               {{ lang.t().admin.dashboardTitle }}
             </h1>
           </div>
 
           <a
             routerLink="/admin/entries"
-            class="inline-flex items-center gap-1.5 rounded-[9px] bg-[#155EEF] px-4 py-2.5 text-[13px] font-semibold text-white no-underline transition hover:bg-[#1253D2]"
+            class="inline-flex items-center gap-1.5 rounded-[10px] bg-[#EA580C] px-4 py-2.5 text-[13px] font-bold text-white no-underline transition hover:bg-[#C2410C]"
           >
             <ion-icon name="add-outline" class="text-base" />
             <span>{{ lang.t().admin.addEntryTitle }}</span>
@@ -45,34 +45,34 @@ import { AdminSubnavComponent } from './admin-subnav.component';
         </header>
 
         @if (loading()) {
-          <div class="flex items-center justify-center py-10 text-[#50627A]">
+          <div class="flex items-center justify-center py-10 text-[#4B6066]">
             <ion-spinner name="crescent" class="mr-2" />
             <span class="text-sm">{{ lang.t().route.loading }}</span>
           </div>
         } @else {
-          <!-- Figma 3-up / 4-up Metric Cards -->
+          <!-- Unified Teal/Orange Metric Cards -->
           <section class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <div class="rounded-[14px] border border-[#D8E2EF] bg-white p-5">
-              <p class="text-xs font-semibold text-[#50627A]">{{ lang.t().admin.totalEntries }}</p>
-              <p class="bf-time mt-1.5 text-[30px] font-bold text-[#102D50]">
+            <div class="bf-glass-card rounded-[16px] border border-[#D5E3E4] p-5">
+              <p class="text-xs font-semibold text-[#4B6066]">{{ lang.t().admin.totalEntries }}</p>
+              <p class="bf-time mt-1.5 text-[30px] font-extrabold text-[#0B3B3C]">
                 {{ schedules().length }}
               </p>
             </div>
-            <div class="rounded-[14px] border border-[#D8E2EF] bg-white p-5">
-              <p class="text-xs font-semibold text-[#50627A]">{{ lang.t().admin.verifiedEntries }}</p>
-              <p class="bf-time mt-1.5 text-[30px] font-bold text-[#16A34A]">
+            <div class="bf-glass-card rounded-[16px] border border-[#D5E3E4] p-5">
+              <p class="text-xs font-semibold text-[#4B6066]">{{ lang.t().admin.verifiedEntries }}</p>
+              <p class="bf-time mt-1.5 text-[30px] font-extrabold text-[#16A34A]">
                 {{ verifiedCount() }}
               </p>
             </div>
-            <div class="rounded-[14px] border border-[#D8E2EF] bg-white p-5">
-              <p class="text-xs font-semibold text-[#50627A]">{{ lang.t().admin.unclearEntries }}</p>
-              <p class="bf-time mt-1.5 text-[30px] font-bold text-rose-700">
+            <div class="bf-glass-card rounded-[16px] border border-[#D5E3E4] p-5">
+              <p class="text-xs font-semibold text-[#4B6066]">{{ lang.t().admin.unclearEntries }}</p>
+              <p class="bf-time mt-1.5 text-[30px] font-extrabold text-rose-700">
                 {{ unclearCount() }}
               </p>
             </div>
-            <div class="rounded-[14px] border border-[#D8E2EF] bg-white p-5">
-              <p class="text-xs font-semibold text-[#50627A]">{{ lang.t().admin.unverifiedEntries }}</p>
-              <p class="bf-time mt-1.5 text-[30px] font-bold text-[#155EEF]">
+            <div class="bf-glass-card rounded-[16px] border border-[#D5E3E4] p-5">
+              <p class="text-xs font-semibold text-[#4B6066]">{{ lang.t().admin.unverifiedEntries }}</p>
+              <p class="bf-time mt-1.5 text-[30px] font-extrabold text-[#0F766E]">
                 {{ unverifiedCount() }}
               </p>
             </div>
@@ -80,18 +80,18 @@ import { AdminSubnavComponent } from './admin-subnav.component';
 
           <section class="grid gap-4 md:grid-cols-2">
             @for (source of sourceList(); track source.id) {
-              <div class="rounded-[14px] border border-[#D8E2EF] bg-white p-5">
-                <h2 class="text-[16px] font-bold text-[#102D50]">
+              <div class="bf-glass-card rounded-[16px] border border-[#D5E3E4] p-5">
+                <h2 class="text-[16px] font-bold text-[#0B3B3C]">
                   {{ lang.pick(source.title_en, source.title_ml) }}
                 </h2>
-                <p class="mt-1 text-xs font-medium text-[#50627A]">
+                <p class="mt-1 text-xs font-medium text-[#4B6066]">
                   {{ lang.pick(source.date_note_en, source.date_note_ml) }}
                 </p>
 
-                <div class="mt-3 flex flex-wrap gap-4 text-xs text-[#50627A]">
+                <div class="mt-3 flex flex-wrap gap-4 text-xs text-[#4B6066]">
                   <span>
                     {{ lang.t().admin.totalEntries }}:
-                    <strong class="text-[#102D50]">{{ countForSource(source.id) }}</strong>
+                    <strong class="text-[#0B3B3C]">{{ countForSource(source.id) }}</strong>
                   </span>
                   <span>
                     {{ lang.t().admin.unclearEntries }}:
@@ -100,15 +100,15 @@ import { AdminSubnavComponent } from './admin-subnav.component';
                 </div>
 
                 @if (supabase.isSuperAdmin()) {
-                  <div class="mt-4 border-t border-[#D8E2EF] pt-3">
-                    <label class="block text-xs font-semibold text-[#102D50]">
+                  <div class="mt-4 border-t border-[#D5E3E4] pt-3">
+                    <label class="block text-xs font-semibold text-[#0B3B3C]">
                       {{ lang.t().admin.uploadPosterScan }}
                     </label>
                     <input
                       type="file"
                       accept="image/*"
                       (change)="onUploadSource($event, source.id)"
-                      class="mt-1.5 block w-full text-xs text-[#50627A] file:mr-3 file:rounded-[8px] file:border-0 file:bg-[#E9F0FF] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#155EEF] hover:file:bg-blue-100"
+                      class="mt-1.5 block w-full text-xs text-[#4B6066] file:mr-3 file:rounded-[8px] file:border-0 file:bg-teal-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#0F766E] hover:file:bg-teal-100"
                     />
                     @if (source.image_storage_path) {
                       <p class="mt-1.5 truncate text-[11px] font-medium text-[#16A34A]">
@@ -122,7 +122,7 @@ import { AdminSubnavComponent } from './admin-subnav.component';
           </section>
 
           @if (uploadStatus()) {
-            <div class="rounded-[10px] border border-[#D8E2EF] bg-[#E9F0FF] p-3 text-xs font-medium text-[#102D50]">
+            <div class="rounded-[10px] border border-teal-200 bg-teal-50 p-3 text-xs font-medium text-[#0B3B3C]">
               {{ uploadStatus() }}
             </div>
           }
@@ -130,21 +130,27 @@ import { AdminSubnavComponent } from './admin-subnav.component';
           <div class="flex flex-wrap gap-3">
             <a
               routerLink="/admin/entries"
-              class="rounded-[9px] bg-[#102D50] px-4 py-2.5 text-[13px] font-semibold text-white no-underline hover:bg-[#155EEF]"
+              class="rounded-[10px] bg-[#0B3B3C] px-4 py-2.5 text-[13px] font-bold text-white no-underline transition hover:bg-[#0F5257]"
             >
               {{ lang.t().admin.entriesTitle }}
             </a>
             <a
               routerLink="/admin/buses"
-              class="rounded-[9px] border border-[#D8E2EF] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#102D50] no-underline hover:border-[#155EEF] hover:text-[#155EEF]"
+              class="rounded-[10px] border border-[#D5E3E4] bg-white px-4 py-2.5 text-[13px] font-bold text-[#0B3B3C] no-underline transition hover:border-[#0F766E] hover:text-[#0F766E]"
             >
               {{ lang.t().admin.busOperatorsTitle }}
             </a>
             <a
               routerLink="/admin/verify"
-              class="rounded-[9px] border border-[#D8E2EF] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#102D50] no-underline hover:border-[#155EEF] hover:text-[#155EEF]"
+              class="rounded-[10px] border border-[#D5E3E4] bg-white px-4 py-2.5 text-[13px] font-bold text-[#0B3B3C] no-underline transition hover:border-[#0F766E] hover:text-[#0F766E]"
             >
               {{ lang.t().admin.verifyQueueTitle }} ({{ unclearCount() + unverifiedCount() }})
+            </a>
+            <a
+              routerLink="/qr-poster"
+              class="rounded-[10px] border border-orange-200 bg-orange-50 px-4 py-2.5 text-[13px] font-bold text-[#C2410C] no-underline transition hover:bg-orange-100"
+            >
+              {{ lang.t().qrPoster.linkLabel }}
             </a>
           </div>
         }

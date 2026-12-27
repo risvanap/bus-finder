@@ -187,14 +187,51 @@ html.dark .text-\[\#4B6066\] {
   color: #A4BFC2 !important;
 }
 
-html.dark input {
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color: #E6F4F1 !important;
+  background-color: #0F2629 !important;
+  border-color: #1E3E42 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #8CA8AC !important;
+}
+
+html.dark .bf-admin-subnav {
+  background: rgba(11, 31, 34, 0.96) !important;
+  border-color: #1E3E42 !important;
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .border-\[\#D8E2EF\] {
+  border-color: #1E3E42 !important;
+}
+
+html.dark .text-\[\#172033\],
+html.dark .text-\[\#102D50\],
+html.dark .text-slate-700,
+html.dark .text-slate-800 {
   color: #E6F4F1 !important;
 }
 
-html.dark input::placeholder {
-  color: #8CA8AC !important;
+html.dark .text-\[\#50627A\],
+html.dark .text-slate-500,
+html.dark .text-slate-600 {
+  color: #A4BFC2 !important;
 }
 
 html.dark app-install-prompt .bg-teal-50\/70 {
   background-color: #0F2D31 !important;
+}
+
+@media print {
+  .bf-qr-poster {
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    border-color: #0B3B3C !important;
+  }
 }

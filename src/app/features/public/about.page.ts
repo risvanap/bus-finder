@@ -1,13 +1,17 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
   checkmarkCircleOutline,
   gitBranchOutline,
   languageOutline,
+  logoWhatsapp,
+  qrCodeOutline,
 } from 'ionicons/icons';
 import { LanguageService } from '../../core/services/language.service';
 import { ViewModeService } from '../../core/services/view-mode.service';
+import { WhatsAppShareService } from '../../core/services/whatsapp-share.service';
 import { MobileNavComponent } from '../../shared/components/mobile-nav.component';
 import { PageFooterComponent } from '../../shared/components/page-footer.component';
 import { PageHeaderComponent } from '../../shared/components/page-header.component';
@@ -15,7 +19,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
 @Component({
   selector: 'app-about-page',
   standalone: true,
-  imports: [IonContent, IonIcon, PageHeaderComponent, PageFooterComponent, MobileNavComponent],
+  imports: [RouterLink, IonContent, IonIcon, PageHeaderComponent, PageFooterComponent, MobileNavComponent],
   template: `
     <app-page-header [showBack]="true" backHref="/" />
 
@@ -70,6 +74,51 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
                 {{ lang.t().about.malayalamSupportBody }}
               </p>
             </article>
+
+            <!-- WhatsApp Timing Feedback Card -->
+            <article class="bf-glass-card flex flex-col justify-between gap-3 rounded-[16px] border border-[#D5E3E4] p-5">
+              <div>
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-[11px] bg-orange-50 text-[#EA580C]">
+                  <ion-icon name="logo-whatsapp" class="text-[20px]" />
+                </span>
+                <h2 class="mt-3 text-[18px] font-bold text-[#0B3B3C]">
+                  {{ lang.t().feedback.aboutCardTitle }}
+                </h2>
+                <p class="mt-2 text-[13px] leading-relaxed text-[#4B6066]">
+                  {{ lang.t().feedback.aboutCardBody }}
+                </p>
+              </div>
+              <button
+                type="button"
+                (click)="reportChange()"
+                class="inline-flex w-fit items-center gap-1.5 rounded-[10px] bg-[#EA580C] px-4 py-2 text-[12px] font-bold text-white transition hover:bg-[#C2410C]"
+              >
+                <ion-icon name="logo-whatsapp" class="text-[16px]" />
+                <span>{{ lang.t().feedback.reportTimingChange }}</span>
+              </button>
+            </article>
+
+            <!-- Bus Stop QR Code Poster Card -->
+            <article class="bf-glass-card flex flex-col justify-between gap-3 rounded-[16px] border border-[#D5E3E4] p-5">
+              <div>
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-[11px] bg-teal-50 text-[#0F766E]">
+                  <ion-icon name="qr-code-outline" class="text-[20px]" />
+                </span>
+                <h2 class="mt-3 text-[18px] font-bold text-[#0B3B3C]">
+                  {{ lang.t().qrPoster.pageTitle }}
+                </h2>
+                <p class="mt-2 text-[13px] leading-relaxed text-[#4B6066]">
+                  {{ lang.t().qrPoster.subheadline }}
+                </p>
+              </div>
+              <a
+                routerLink="/qr-poster"
+                class="inline-flex w-fit items-center gap-1.5 rounded-[10px] bg-[#0B3B3C] px-4 py-2 text-[12px] font-bold text-white no-underline transition hover:bg-[#0F5257]"
+              >
+                <ion-icon name="qr-code-outline" class="text-[16px]" />
+                <span>{{ lang.t().qrPoster.linkLabel }}</span>
+              </a>
+            </article>
           </div>
         </main>
 
@@ -83,8 +132,19 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
 export class AboutPage {
   readonly lang = inject(LanguageService);
   readonly viewMode = inject(ViewModeService);
+  private readonly whatsapp = inject(WhatsAppShareService);
 
   constructor() {
-    addIcons({ gitBranchOutline, checkmarkCircleOutline, languageOutline });
+    addIcons({
+      gitBranchOutline,
+      checkmarkCircleOutline,
+      languageOutline,
+      logoWhatsapp,
+      qrCodeOutline,
+    });
+  }
+
+  reportChange(): void {
+    this.whatsapp.reportTimingChange(null, null, this.lang.language());
   }
 }

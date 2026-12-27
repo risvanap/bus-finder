@@ -288,6 +288,14 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
                       <ion-icon name="print-outline" class="text-[15px]" />
                       <span>{{ lang.t().routeActions.printPdf }}</span>
                     </button>
+                    <button
+                      type="button"
+                      (click)="reportRouteChange()"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-xs font-bold text-[#C2410C] transition hover:bg-orange-100"
+                    >
+                      <ion-icon name="time-outline" class="text-[15px]" />
+                      <span>{{ lang.t().feedback.reportShort }}</span>
+                    </button>
                   </div>
 
                   @if (hasUnclearSchedules()) {
@@ -778,5 +786,9 @@ export class RouteTimetablePage implements OnInit {
     if (typeof window !== 'undefined') {
       window.print();
     }
+  }
+
+  reportRouteChange(): void {
+    this.whatsapp.reportTimingChange(null, this.directionRecord(), this.lang.language());
   }
 }

@@ -22,6 +22,11 @@ export const routes: Routes = [
       import('./features/public/posters-archive.page').then((m) => m.PostersArchivePage),
   },
   {
+    path: 'qr-poster',
+    loadComponent: () =>
+      import('./features/public/qr-poster.page').then((m) => m.QrPosterPage),
+  },
+  {
     path: 'about',
     loadComponent: () => import('./features/public/about.page').then((m) => m.AboutPage),
   },

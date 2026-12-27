@@ -18,32 +18,37 @@ import { AdminSubnavComponent } from './admin-subnav.component';
       <app-admin-subnav />
 
       <main class="mx-auto max-w-5xl space-y-4 px-4 py-6 sm:px-6">
-        <h1 class="text-xl font-bold text-[#172033]">{{ lang.t().admin.auditLogTitle }}</h1>
+        <header>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#EA580C]">
+            AUDIT HISTORY
+          </p>
+          <h1 class="mt-0.5 text-[24px] font-bold text-[#0B3B3C]">{{ lang.t().admin.auditLogTitle }}</h1>
+        </header>
 
         @if (loading()) {
-          <div class="flex items-center justify-center py-10 text-slate-500">
+          <div class="flex items-center justify-center py-10 text-[#4B6066]">
             <ion-spinner name="crescent" class="mr-2" />
             <span class="text-sm">{{ lang.t().route.loading }}</span>
           </div>
         } @else if (logs().length === 0) {
-          <div class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
+          <div class="bf-glass-card rounded-[16px] border border-[#D5E3E4] p-8 text-center text-sm text-[#4B6066]">
             {{ lang.t().admin.noAuditLogs }}
           </div>
         } @else {
           <div class="space-y-3">
             @for (log of logs(); track log.id) {
-              <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs text-xs">
+              <article class="bf-glass-card rounded-[16px] border border-[#D5E3E4] p-4 text-xs">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-bold uppercase text-[#102D50]">
+                  <span class="rounded-full bg-teal-50 px-2.5 py-0.5 font-bold uppercase text-[#0F766E]">
                     {{ log.action }}
                   </span>
-                  <span class="text-slate-500">{{ log.created_at | date: 'medium' }}</span>
+                  <span class="text-[#4B6066]">{{ log.created_at | date: 'medium' }}</span>
                 </div>
-                <p class="mt-2 font-mono text-[11px] text-slate-600">
+                <p class="mt-2 font-mono text-[11px] text-[#4B6066]">
                   Schedule ID: {{ log.schedule_id ?? 'deleted' }}
                 </p>
                 @if (log.comment) {
-                  <p class="mt-1 text-slate-700">{{ log.comment }}</p>
+                  <p class="mt-1 text-[#142429]">{{ log.comment }}</p>
                 }
               </article>
             }

@@ -11,7 +11,7 @@ import {
   IonToolbar,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { closeOutline, listOutline, logoWhatsapp, star, starOutline } from 'ionicons/icons';
+import { closeOutline, listOutline, logoWhatsapp, star, starOutline, timeOutline } from 'ionicons/icons';
 import { BusSchedule, RouteDirection, ScheduleSource } from '../../core/models/timetable.models';
 import { FavoritesService } from '../../core/services/favorites.service';
 import { LanguageService } from '../../core/services/language.service';
@@ -174,6 +174,15 @@ import { BusPhotoBadgeComponent } from './bus-photo-badge.component';
 
                 <button
                   type="button"
+                  (click)="reportChange(item)"
+                  class="flex w-full items-center justify-center gap-1.5 rounded-[10px] border border-orange-200 bg-orange-50 px-4 py-2.5 text-[12px] font-bold text-[#C2410C] transition hover:bg-orange-100"
+                >
+                  <ion-icon name="time-outline" class="text-[15px]" />
+                  <span>{{ lang.t().feedback.reportTimingChange }}</span>
+                </button>
+
+                <button
+                  type="button"
                   (click)="closed.emit()"
                   class="w-full rounded-[10px] border border-[#D5E3E4] bg-white px-4 py-3 text-[13px] font-semibold text-[#0B3B3C] transition hover:border-[#0F766E]"
                 >
@@ -200,11 +209,15 @@ export class BusDetailModalComponent {
   @Output() closed = new EventEmitter<void>();
 
   constructor() {
-    addIcons({ closeOutline, logoWhatsapp, star, starOutline, listOutline });
+    addIcons({ closeOutline, logoWhatsapp, star, starOutline, listOutline, timeOutline });
   }
 
   shareOnWhatsApp(item: BusSchedule): void {
     this.whatsapp.shareSchedule(item, this.direction, this.source, this.lang.language());
+  }
+
+  reportChange(item: BusSchedule): void {
+    this.whatsapp.reportTimingChange(item, this.direction, this.lang.language());
   }
 
   routeTheme(directionId: RouteDirection['id']) {
