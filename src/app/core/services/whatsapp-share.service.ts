@@ -6,7 +6,7 @@ import { BusSchedule, RouteDirection, ScheduleSource } from '../models/timetable
  * Optional WhatsApp number (country code + digits, e.g. '919876543210') for direct
  * timing-change feedback reports. Leave empty to open WhatsApp's share picker.
  */
-export const FEEDBACK_WHATSAPP_NUMBER = '';
+export const FEEDBACK_WHATSAPP_NUMBER = '918086380373';
 
 @Injectable({ providedIn: 'root' })
 export class WhatsAppShareService {
