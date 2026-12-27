@@ -38,6 +38,21 @@ import { ViewModeService } from '../../core/services/view-mode.service';
           </div>
         </div>
       </footer>
+    } @else {
+      <footer class="border-t border-[#D5E3E4] bg-white/95 px-4 pb-20 pt-3.5 text-center backdrop-blur-md">
+        <div class="flex flex-col items-center gap-1">
+          <a
+            routerLink="/qr-poster"
+            class="text-[11px] font-semibold text-[#0F766E] no-underline hover:underline"
+          >
+            {{ lang.t().qrPoster.linkLabel }}
+          </a>
+          <p class="text-[11px] font-medium text-[#4B6066]">
+            {{ lang.language() === 'ml' ? 'ഡെവലപ്പർ: ' : 'Developed by ' }}
+            <span class="font-bold text-[#0B3B3C]">Rishvan A P</span>
+          </p>
+        </div>
+      </footer>
     }
   `,
 })
