@@ -1,5 +1,10 @@
 import { BusSchedule } from '../models/timetable.models';
-import { findNextBus, formatCountdown, parseDepartureMinutes } from './next-bus.util';
+import {
+  findNextBus,
+  formatCountdown,
+  formatTimeAmPm,
+  parseDepartureMinutes,
+} from './next-bus.util';
 
 const makeSchedule = (id: string, time: string | null, isActive = true): BusSchedule => ({
   id,
@@ -68,5 +73,14 @@ describe('next-bus.util', () => {
     expect(result?.minutesUntil).toBe(500);
     expect(formatCountdown(result!.minutesUntil, 'en', true)).toBe('Tomorrow (8h 20m)');
     expect(formatCountdown(result!.minutesUntil, 'ml', true)).toContain('നാളെ ആദ്യ ബസ്');
+  });
+
+  it('formats 24-hour departure times as 12-hour AM/PM strings', () => {
+    expect(formatTimeAmPm('06:20:00', '6.20')).toBe('6:20 AM');
+    expect(formatTimeAmPm('00:05:00', '12.05')).toBe('12:05 AM');
+    expect(formatTimeAmPm('12:00:00', '12.00')).toBe('12:00 PM');
+    expect(formatTimeAmPm('13:20:00', '01.20')).toBe('1:20 PM');
+    expect(formatTimeAmPm('19:25:00', '07.25')).toBe('7:25 PM');
+    expect(formatTimeAmPm(null, 'Unclear')).toBe('Unclear');
   });
 });

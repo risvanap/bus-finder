@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { AppLanguage } from '../i18n/translations';
 import { BusSchedule, RouteDirection, ScheduleSource } from '../models/timetable.models';
+import { formatTimeAmPm } from '../utils/next-bus.util';
 
 /**
  * Optional WhatsApp number (country code + digits, e.g. '919876543210') for direct
@@ -33,20 +34,21 @@ export class WhatsAppShareService {
         ? schedule.service_note_ml || schedule.service_note_en
         : schedule.service_note_en || schedule.service_note_ml;
 
+    const displayTime = formatTimeAmPm(schedule.departure_time, schedule.raw_time_text);
     const lines =
       language === 'ml'
         ? [
             `ബസ് ഫൈൻഡർ — ബസ് സമയം`,
             `ദിശ: ${directionLabel}`,
             `ബസ്: ${busName}`,
-            `സമയം: ${schedule.raw_time_text}`,
+            `സമയം: ${displayTime}`,
             ...(note ? [note] : []),
           ]
         : [
             `BUS FINDER — Bus Timing`,
             `Direction: ${directionLabel}`,
             `Bus: ${busName}`,
-            `Time: ${schedule.raw_time_text}`,
+            `Time: ${displayTime}`,
             ...(note ? [note] : []),
           ];
 
@@ -87,9 +89,10 @@ export class WhatsAppShareService {
       const cleanNote = note
         ? note.replace(/^Printed note:\s*/i, '').replace(/^കുറിപ്പ്:\s*/i, '')
         : '';
+      const displayTime = formatTimeAmPm(item.departure_time, item.raw_time_text);
       return cleanNote
-        ? `${item.raw_time_text} - ${busName} (${cleanNote})`
-        : `${item.raw_time_text} - ${busName}`;
+        ? `${displayTime} - ${busName} (${cleanNote})`
+        : `${displayTime} - ${busName}`;
     });
 
     const footer = [``, `https://bus-finder-steel.vercel.app/routes/${direction.slug}`];
@@ -121,7 +124,9 @@ export class WhatsAppShareService {
       if (schedule) {
         const busName = schedule.bus_name_ml || schedule.bus_name_en || schedule.raw_poster_text;
         lines.push(`ബസ്: ${busName}`);
-        lines.push(`ഇപ്പോൾ കാണുന്ന സമയം: ${schedule.raw_time_text}`);
+        lines.push(
+          `ഇപ്പോൾ കാണുന്ന സമയം: ${formatTimeAmPm(schedule.departure_time, schedule.raw_time_text)}`
+        );
       }
       lines.push('പുതിയ സമയം / വിവരം: ');
       return lines.join('\n');
@@ -132,7 +137,9 @@ export class WhatsAppShareService {
     if (schedule) {
       const busName = schedule.bus_name_en || schedule.bus_name_ml || schedule.raw_poster_text;
       lines.push(`Bus: ${busName}`);
-      lines.push(`Currently listed time: ${schedule.raw_time_text}`);
+      lines.push(
+        `Currently listed time: ${formatTimeAmPm(schedule.departure_time, schedule.raw_time_text)}`
+      );
     }
     lines.push('Updated time / details: ');
     return lines.join('\n');

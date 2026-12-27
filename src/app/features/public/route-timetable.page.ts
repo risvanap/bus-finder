@@ -38,7 +38,12 @@ import {
   getRouteTheme,
   getTimeBadgeGradient,
 } from '../../core/utils/color-themes';
-import { NextBusMatch, findNextBus, formatCountdown } from '../../core/utils/next-bus.util';
+import {
+  NextBusMatch,
+  findNextBus,
+  formatCountdown,
+  formatTimeAmPm,
+} from '../../core/utils/next-bus.util';
 import { BusDetailModalComponent } from '../../shared/components/bus-detail-modal.component';
 import { BusPhotoBadgeComponent } from '../../shared/components/bus-photo-badge.component';
 import { MobileNavComponent } from '../../shared/components/mobile-nav.component';
@@ -231,7 +236,7 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
                       </div>
                     </div>
                     <span class="bf-time shrink-0 rounded-[12px] bg-white px-3.5 py-2 text-[22px] font-extrabold text-[#0B3B3C] shadow-xs">
-                      {{ nb.schedule.raw_time_text }}
+                      {{ displayTime(nb.schedule) }}
                     </span>
                   </button>
                 }
@@ -389,10 +394,10 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
 
                               <div class="flex flex-col items-end gap-2">
                                 <div
-                                  class="bf-time inline-flex items-center justify-center rounded-[10px] bg-gradient-to-br px-3 py-1.5 text-[18px] font-extrabold text-white shadow-xs"
+                                  class="bf-time inline-flex whitespace-nowrap items-center justify-center rounded-[10px] bg-gradient-to-br px-3 py-1.5 text-[16px] font-extrabold text-white shadow-xs"
                                   [class]="timeGradient(item.departure_time)"
                                 >
-                                  {{ item.raw_time_text }}
+                                  {{ displayTime(item) }}
                                 </div>
 
                                 <button
@@ -471,10 +476,10 @@ type TimePeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening' | 'night' | 
                               />
 
                               <div
-                                class="bf-time inline-flex min-h-[52px] w-[96px] shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br px-2.5 py-1.5 text-[20px] font-extrabold text-white shadow-xs"
+                                class="bf-time inline-flex min-h-[48px] min-w-[100px] shrink-0 whitespace-nowrap items-center justify-center rounded-[11px] bg-gradient-to-br px-2.5 py-1.5 text-[15px] font-extrabold text-white shadow-xs"
                                 [class]="timeGradient(item.departure_time)"
                               >
-                                {{ item.raw_time_text }}
+                                {{ displayTime(item) }}
                               </div>
 
                               <div class="min-w-0 flex-1">
@@ -732,6 +737,10 @@ export class RouteTimetablePage implements OnInit {
 
   timeGradient(departureTime: string | null): string {
     return getTimeBadgeGradient(departureTime);
+  }
+
+  displayTime(item: BusSchedule): string {
+    return formatTimeAmPm(item.departure_time, item.raw_time_text);
   }
 
   operatorRing(busName: string): string {

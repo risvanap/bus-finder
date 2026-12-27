@@ -22,6 +22,7 @@ import {
   getRouteTheme,
   getTimeBadgeGradient,
 } from '../../core/utils/color-themes';
+import { formatTimeAmPm } from '../../core/utils/next-bus.util';
 import { BusPhotoBadgeComponent } from './bus-photo-badge.component';
 
 @Component({
@@ -94,10 +95,10 @@ import { BusPhotoBadgeComponent } from './bus-photo-badge.component';
                     {{ lang.t().route.departureTime }}
                   </p>
                   <div
-                    class="bf-time inline-flex items-center justify-center rounded-[12px] bg-gradient-to-br px-5 py-2.5 text-[34px] font-extrabold leading-none text-white shadow-xs"
+                    class="bf-time inline-flex whitespace-nowrap items-center justify-center rounded-[12px] bg-gradient-to-br px-5 py-2.5 text-[28px] font-extrabold leading-none text-white shadow-xs sm:text-[32px]"
                     [class]="timeGradient(item.departure_time)"
                   >
-                    {{ item.raw_time_text }}
+                    {{ displayTime(item) }}
                   </div>
                 </div>
 
@@ -226,6 +227,10 @@ export class BusDetailModalComponent {
 
   timeGradient(departureTime: string | null): string {
     return getTimeBadgeGradient(departureTime);
+  }
+
+  displayTime(item: BusSchedule): string {
+    return formatTimeAmPm(item.departure_time, item.raw_time_text);
   }
 
   operatorRing(busName: string): string {

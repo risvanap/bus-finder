@@ -31,6 +31,7 @@ import {
   getRouteTheme,
   getTimeBadgeGradient,
 } from '../../core/utils/color-themes';
+import { formatTimeAmPm } from '../../core/utils/next-bus.util';
 import { BusDetailModalComponent } from '../../shared/components/bus-detail-modal.component';
 import { BusPhotoBadgeComponent } from '../../shared/components/bus-photo-badge.component';
 import { MobileNavComponent } from '../../shared/components/mobile-nav.component';
@@ -163,10 +164,10 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
                       >
                         <div class="flex min-w-0 items-center gap-3">
                           <span
-                            class="bf-time shrink-0 rounded-[10px] bg-gradient-to-br px-3 py-1.5 text-[18px] font-extrabold text-white"
+                            class="bf-time shrink-0 whitespace-nowrap rounded-[10px] bg-gradient-to-br px-3 py-1.5 text-[15px] font-extrabold text-white"
                             [class]="timeGradient(item.departure_time)"
                           >
-                            {{ item.raw_time_text }}
+                            {{ displayTime(item) }}
                           </span>
                           <div class="min-w-0">
                             <p class="truncate text-sm font-bold text-[#142429]">
@@ -320,6 +321,10 @@ export class BusTripsPage implements OnInit {
 
   timeGradient(departureTime: string | null): string {
     return getTimeBadgeGradient(departureTime);
+  }
+
+  displayTime(item: BusSchedule): string {
+    return formatTimeAmPm(item.departure_time, item.raw_time_text);
   }
 
   operatorRing(busName: string): string {

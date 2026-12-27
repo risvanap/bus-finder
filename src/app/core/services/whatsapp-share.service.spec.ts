@@ -41,7 +41,7 @@ describe('WhatsAppShareService', () => {
       FIXED_SOURCES.poster_1,
       'en'
     );
-    expect(text).toContain('07:15');
+    expect(text).toContain('7:15 AM');
     expect(text).toContain('Kayattam to Wandoor');
     expect(text).toContain('Sample Bus');
     expect(text).toContain('Via: Manjeri');

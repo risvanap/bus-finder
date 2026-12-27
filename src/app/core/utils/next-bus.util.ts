@@ -110,3 +110,22 @@ export function formatCountdown(
     ? `${hours} മണിക്കൂർ ${mins} മിനിറ്റിനകം`
     : `in ${hours} hr ${mins} min`;
 }
+
+/**
+ * Formats a 24-hour SQL TIME string ("HH:mm:ss" or "HH:mm") into 12-hour "h:mm AM/PM".
+ * Falls back to the provided raw text when departure_time is null or unparseable.
+ */
+export function formatTimeAmPm(
+  departureTime: string | null | undefined,
+  fallbackRawText = ''
+): string {
+  const totalMinutes = parseDepartureMinutes(departureTime);
+  if (totalMinutes === null) {
+    return fallbackRawText;
+  }
+  const hours24 = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  const period = hours24 >= 12 ? 'PM' : 'AM';
+  const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
+  return `${hours12}:${String(minutes).padStart(2, '0')} ${period}`;
+}

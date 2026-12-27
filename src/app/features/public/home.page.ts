@@ -31,7 +31,12 @@ import {
   getRouteTheme,
   getTimeBadgeGradient,
 } from '../../core/utils/color-themes';
-import { NextBusMatch, findNextBus, formatCountdown } from '../../core/utils/next-bus.util';
+import {
+  NextBusMatch,
+  findNextBus,
+  formatCountdown,
+  formatTimeAmPm,
+} from '../../core/utils/next-bus.util';
 import { BusDetailModalComponent } from '../../shared/components/bus-detail-modal.component';
 import { BusPhotoBadgeComponent } from '../../shared/components/bus-photo-badge.component';
 import { InstallPromptComponent } from '../../shared/components/install-prompt.component';
@@ -153,7 +158,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
                               class="bf-time inline-block rounded-[7px] bg-gradient-to-br px-2 py-0.5 text-xs font-bold text-white"
                               [class]="timeGradient(item.departure_time)"
                             >
-                              {{ item.raw_time_text }}
+                              {{ displayTime(item) }}
                             </span>
                             <p class="truncate text-[13px] font-bold text-[#142429]">
                               {{ lang.pick(item.bus_name_en, item.bus_name_ml) || item.raw_poster_text }}
@@ -236,7 +241,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
                       {{ lang.pick(entry.direction.direction_label_en, entry.direction.direction_label_ml) }}
                     </span>
                     <span class="bf-time text-[20px] font-extrabold leading-none text-[#0B3B3C]">
-                      {{ entry.match.schedule.raw_time_text }}
+                      {{ displayTime(entry.match.schedule) }}
                     </span>
                     <p class="w-full truncate text-[12px] font-bold text-[#142429]">
                       {{ lang.pick(entry.match.schedule.bus_name_en, entry.match.schedule.bus_name_ml) || entry.match.schedule.raw_poster_text }}
@@ -453,7 +458,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
                               class="bf-time inline-block rounded-[8px] bg-gradient-to-br px-2 py-0.5 text-xs font-bold text-white"
                               [class]="timeGradient(item.departure_time)"
                             >
-                              {{ item.raw_time_text }}
+                              {{ displayTime(item) }}
                             </span>
                             <p class="truncate text-sm font-bold text-[#142429]">
                               {{ lang.pick(item.bus_name_en, item.bus_name_ml) || item.raw_poster_text }}
@@ -559,10 +564,10 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
                           </p>
                         </div>
                         <span
-                          class="bf-time shrink-0 rounded-[10px] bg-gradient-to-br px-3 py-1.5 text-[20px] font-extrabold text-white shadow-xs"
+                          class="bf-time shrink-0 whitespace-nowrap rounded-[10px] bg-gradient-to-br px-3 py-1.5 text-[16px] font-extrabold text-white shadow-xs"
                           [class]="timeGradient(entry.match.schedule.departure_time)"
                         >
-                          {{ entry.match.schedule.raw_time_text }}
+                          {{ displayTime(entry.match.schedule) }}
                         </span>
                       </div>
                     </button>
@@ -849,6 +854,10 @@ export class HomePage implements OnInit {
 
   timeGradient(departureTime: string | null): string {
     return getTimeBadgeGradient(departureTime);
+  }
+
+  displayTime(item: BusSchedule): string {
+    return formatTimeAmPm(item.departure_time, item.raw_time_text);
   }
 
   operatorRing(busName: string): string {
