@@ -69,27 +69,24 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
       @if (viewMode.isMobileView()) {
         <!-- DEDICATED MOBILE APP HOME VIEW -->
         <div class="flex min-h-full w-full max-w-full min-w-0 flex-col overflow-x-hidden">
-          <!-- Mobile Top Bus Visual Showcase (100% unobstructed BISMILLAH bus on all phones) -->
+          <!-- Mobile Top Bus Visual Showcase (same overlay style, aligned cleanly on all phones) -->
           <section class="w-full min-w-0 px-4 pt-3.5">
-            <div class="w-full overflow-hidden rounded-[20px] border border-[#D5E3E4] bg-[#0B3B3C] shadow-md">
-              <div class="relative aspect-[16/9] w-full overflow-hidden bg-[#0B3B3C]">
-                <img
-                  src="assets/images/bus-hero-bg.jpg?v=2"
-                  alt="BISMILLAH Bus — വണ്ടൂർ | കാരാട് സ്കൂൾ പടി"
-                  class="block h-full w-full object-cover object-center"
-                />
-              </div>
-              <div class="bg-gradient-to-r from-[#0B3B3C] to-[#0F5257] px-4 py-3 text-white">
-                <span class="mb-1 inline-flex w-fit items-center rounded-full bg-[#EA580C] px-2.5 py-0.5 text-[9px] font-bold tracking-wider text-white shadow-xs">
-                  {{ lang.t().home.heroEyebrow }}
-                </span>
-                <h1 class="m-0 text-[18px] font-bold leading-[1.3] text-white sm:text-[20px]">
-                  {{ lang.t().home.welcomeMalayalam }}
-                </h1>
-                <p class="mt-0.5 text-[11px] font-medium text-teal-100 sm:text-[12px]">
-                  {{ lang.t().home.heroTitle }}
-                </p>
-              </div>
+            <div
+              class="relative flex aspect-[16/10] w-full flex-col justify-end overflow-hidden rounded-[20px] border border-[#D5E3E4] bg-cover bg-[position:68%_88%] p-3.5 shadow-md sm:p-4"
+              style="background-image: linear-gradient(180deg, rgba(11, 59, 60, 0.04) 0%, rgba(11, 59, 60, 0.08) 54%, rgba(11, 59, 60, 0.86) 82%, rgba(11, 59, 60, 0.96) 100%), url('assets/images/bus-hero-bg.jpg?v=2');"
+            >
+              <span class="mb-1 inline-flex w-fit items-center rounded-full bg-[#EA580C] px-2.5 py-0.5 text-[9px] font-bold tracking-wider text-white shadow-xs">
+                {{ lang.t().home.heroEyebrow }}
+              </span>
+              <h1
+                class="m-0 whitespace-nowrap font-bold leading-[1.2] text-white drop-shadow-xs"
+                style="font-size: clamp(15px, 4.4vw, 20px);"
+              >
+                {{ lang.t().home.welcomeMalayalam }}
+              </h1>
+              <p class="mt-0.5 text-[11px] font-medium text-amber-100 sm:text-[12px]">
+                {{ lang.t().home.heroTitle }}
+              </p>
             </div>
           </section>
 
