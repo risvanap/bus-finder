@@ -35,7 +35,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
           <section class="bf-no-print bf-glass-card flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[#D5E3E4] p-4">
             <div>
               <p class="text-[11px] font-bold uppercase tracking-wider text-[#EA580C]">
-                BUS FINDER
+                NextBus
               </p>
               <h1 class="text-[18px] font-bold text-[#0B3B3C]">
                 {{ lang.t().qrPoster.pageTitle }}
@@ -85,11 +85,11 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
               <div class="mx-auto inline-flex items-center gap-2.5 rounded-full bg-white/15 px-4 py-1.5 backdrop-blur-xs">
                 <img
                   src="assets/images/bus-thumb.jpg"
-                  alt="BUS FINDER"
+                  alt="NextBus"
                   class="h-8 w-8 rounded-lg border border-white/40 object-cover"
                 />
                 <span class="text-[16px] font-extrabold tracking-wide text-white">
-                  BUS FINDER
+                  NextBus
                 </span>
               </div>
 
@@ -106,7 +106,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
               <div class="mx-auto inline-block rounded-[20px] border-[3px] border-[#EA580C] bg-white p-4 shadow-md">
                 <img
                   src="assets/images/bus-finder-qr.svg"
-                  alt="BUS FINDER QR Code — https://bus-finder-steel.vercel.app"
+                  alt="NextBus QR Code — https://bus-finder-steel.vercel.app"
                   class="mx-auto h-[230px] w-[230px] sm:h-[260px] sm:w-[260px]"
                 />
               </div>

@@ -57,7 +57,7 @@ import { ViewModeService } from '../../core/services/view-mode.service';
           <a routerLink="/" class="inline-flex max-w-full items-center gap-2 text-[#0B3B3C] no-underline sm:gap-[10px]">
             <img
               src="assets/images/bus-thumb.jpg"
-              alt="BUS FINDER"
+              alt="NextBus"
               class="shrink-0 rounded-[10px] border border-[#D5E3E4] object-cover shadow-2xs"
               [class]="viewMode.isMobileView() ? 'h-[32px] w-[32px]' : 'h-[40px] w-[40px]'"
             />

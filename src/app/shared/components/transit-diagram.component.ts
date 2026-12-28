@@ -59,7 +59,7 @@ import { Component } from '@angular/core';
       </div>
       <div class="px-px py-2">
         <p class="text-[10px] font-bold tracking-wider text-[#AFCBFF]">
-          BUS FINDER &nbsp;/&nbsp; LOCAL TIMETABLES
+          NextBus &nbsp;/&nbsp; LOCAL TIMETABLES
         </p>
       </div>
     </div>

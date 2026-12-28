@@ -22,7 +22,7 @@ import { PwaInstallService } from '../../core/services/pwa-install.service';
               />
               <div class="min-w-0">
                 <p class="truncate text-[13px] font-bold text-[#0B3B3C]">
-                  {{ lang.language() === 'ml' ? 'ആപ്പ് ആയി ഇൻസ്റ്റാൾ ചെയ്യുക' : 'Install BUS FINDER App' }}
+                  {{ lang.language() === 'ml' ? 'ആപ്പ് ആയി ഇൻസ്റ്റാൾ ചെയ്യുക' : 'Install NextBus App' }}
                 </p>
                 <p class="truncate text-[11px] text-[#4B6066]">
                   {{
@@ -88,8 +88,8 @@ import { PwaInstallService } from '../../core/services/pwa-install.service';
                 <p class="mt-1 text-[#4B6066]">
                   {{
                     lang.language() === 'ml'
-                      ? 'ബ്രൗസർ അഡ്രസ് ബാറിന്റെ വലതുവശത്തുള്ള Install (⊕) ഐക്കൺ ക്ലിക്ക് ചെയ്യുക, അല്ലെങ്കിൽ മെനു (⋮) → "Install BUS FINDER" തിരഞ്ഞെടുക്കുക.'
-                      : 'Click the Install icon (⊕) in the address bar, or open menu (⋮) → "Install BUS FINDER".'
+                      ? 'ബ്രൗസർ അഡ്രസ് ബാറിന്റെ വലതുവശത്തുള്ള Install (⊕) ഐക്കൺ ക്ലിക്ക് ചെയ്യുക, അല്ലെങ്കിൽ മെനു (⋮) → "Install NextBus" തിരഞ്ഞെടുക്കുക.'
+                      : 'Click the Install icon (⊕) in the address bar, or open menu (⋮) → "Install NextBus".'
                   }}
                 </p>
               }

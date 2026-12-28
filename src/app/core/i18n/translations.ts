@@ -220,7 +220,7 @@ export interface AppTranslation {
 
 export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
   en: {
-    appName: 'BUS FINDER',
+    appName: 'NextBus',
     appTagline: 'LOCAL TIMETABLES',
     nav: {
       home: 'Home',
@@ -230,7 +230,7 @@ export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
       admin: 'Admin',
       adminSignIn: 'Admin sign in',
       backToHome: 'All Routes',
-      footerNote: 'BUS FINDER · Local Bus Timetables',
+      footerNote: 'NextBus · Local Bus Timetables',
     },
     lang: {
       toggleLabel: 'Language',
@@ -300,7 +300,7 @@ export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
     },
     home: {
       heroEyebrow: 'LOCAL BUS TIMETABLES',
-      welcomeMalayalam: 'ബസ് ഫൈൻഡറിലേക്ക് സ്വാഗതം',
+      welcomeMalayalam: 'നെക്സ്റ്റ് ബസിലേക്ക് സ്വാഗതം',
       heroTitle: 'Find your bus. Know when it leaves.',
       heroSubtitle:
         'Search by bus name or browse one of four local bus directions.',
@@ -374,10 +374,10 @@ export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
       noPosterImageUploaded: 'Original poster scan not yet uploaded to storage.',
     },
     about: {
-      pageTitle: 'About BUS FINDER & Data Rules',
+      pageTitle: 'About NextBus',
       scopeTitle: 'Strict Scope',
       scopeBody:
-        'BUS FINDER provides local bus timings for Kayattam to Wandoor, Kayattam to Pookkottupadam, Wandoor to Palamadam, and Palamadam to Wandoor.',
+        'NextBus provides local bus timings for Kayattam to Wandoor, Kayattam to Pookkottupadam, Wandoor to Palamadam, and Palamadam to Wandoor.',
       rulesTitle: 'Features',
       rules: [
         'Quick search by bus name, time, or place note.',
@@ -452,7 +452,7 @@ export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
     },
   },
   ml: {
-    appName: 'ബസ് ഫൈൻഡർ',
+    appName: 'നെക്സ്റ്റ് ബസ്',
     appTagline: 'പ്രാദേശിക ബസ് സമയക്രമം',
     nav: {
       home: 'ഹോം',
@@ -462,7 +462,7 @@ export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
       admin: 'അഡ്മിൻ',
       adminSignIn: 'അഡ്മിൻ ലോഗിൻ',
       backToHome: 'എല്ലാ റൂട്ടുകളും',
-      footerNote: 'ബസ് ഫൈൻഡർ · പ്രാദേശിക ബസ് സമയക്രമം',
+      footerNote: 'നെക്സ്റ്റ് ബസ് · പ്രാദേശിക ബസ് സമയക്രമം',
     },
     lang: {
       toggleLabel: 'ഭാഷ',
@@ -532,7 +532,7 @@ export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
     },
     home: {
       heroEyebrow: 'പ്രാദേശിക ബസ് സമയക്രമം',
-      welcomeMalayalam: 'ബസ് ഫൈൻഡറിലേക്ക് സ്വാഗതം',
+      welcomeMalayalam: 'നെക്സ്റ്റ് ബസിലേക്ക് സ്വാഗതം',
       heroTitle: 'ബസ് സമയം എളുപ്പത്തിൽ പരിശോധിക്കാം',
       heroSubtitle:
         'ബസിന്റെ പേര് തിരയുക, അല്ലെങ്കിൽ നാല് ദിശകളിൽ ഒന്ന് തിരഞ്ഞെടുക്കുക.',
@@ -605,10 +605,10 @@ export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
       noPosterImageUploaded: 'യഥാർത്ഥ പോസ്റ്റർ ചിത്രം ഇതുവരെ അപ്‌ലോഡ് ചെയ്തിട്ടില്ല.',
     },
     about: {
-      pageTitle: 'ബസ് ഫൈൻഡറിനെക്കുറിച്ചും ഡാറ്റാ നിയമങ്ങളും',
+      pageTitle: 'നെക്സ്റ്റ് ബസിനെക്കുറിച്ച്',
       scopeTitle: 'കൃത്യമായ പരിധി',
       scopeBody:
-        'കയറ്റം To വണ്ടൂർ, കയറ്റം To പൂക്കോട്ടുംപാടം, വണ്ടൂർ → പാലാമഠം, പാലാമഠം → വണ്ടൂർ എന്നീ റൂട്ടുകളിലെ പ്രാദേശിക ബസ് സമയക്രമമാണ് ബസ് ഫൈൻഡറിൽ ലഭ്യമാകുന്നത്.',
+        'കയറ്റം To വണ്ടൂർ, കയറ്റം To പൂക്കോട്ടുംപാടം, വണ്ടൂർ → പാലാമഠം, പാലാമഠം → വണ്ടൂർ എന്നീ റൂട്ടുകളിലെ പ്രാദേശിക ബസ് സമയക്രമമാണ് നെക്സ്റ്റ് ബസിൽ ലഭ്യമാകുന്നത്.',
       rulesTitle: 'പ്രധാന സൗകര്യങ്ങൾ',
       rules: [
         'ബസിന്റെ പേര്, സമയം, അല്ലെങ്കിൽ വഴി ഉപയോഗിച്ച് വേഗത്തിൽ തിരയാം.',

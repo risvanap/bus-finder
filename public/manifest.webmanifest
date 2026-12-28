@@ -1,6 +1,6 @@
 {
-  "name": "BUS FINDER — Local Bus Timetable Archive",
-  "short_name": "BUS FINDER",
+  "name": "NextBus — Local Bus Timetables",
+  "short_name": "NextBus",
   "theme_color": "#0B3B3C",
   "background_color": "#F2F6F7",
   "display": "standalone",

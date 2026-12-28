@@ -22,7 +22,7 @@ import { SupabaseService } from '../../core/services/supabase.service';
             <div class="flex items-center gap-[10px]">
               <img
                 src="assets/images/bus-thumb.jpg"
-                alt="BUS FINDER"
+                alt="NextBus"
                 class="h-[39px] w-[39px] rounded-[11px] border border-white/30 object-cover"
               />
               <div class="flex flex-col leading-[1.35]">

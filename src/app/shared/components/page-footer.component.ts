@@ -12,7 +12,7 @@ import { ViewModeService } from '../../core/services/view-mode.service';
           <div class="flex items-center gap-[10px]">
             <img
               src="assets/images/bus-thumb.jpg"
-              alt="BUS FINDER"
+              alt="NextBus"
               class="h-[36px] w-[36px] rounded-[10px] border border-[#D5E3E4] object-cover"
             />
             <div class="flex flex-col leading-[1.35]">

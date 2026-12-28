@@ -38,14 +38,14 @@ export class WhatsAppShareService {
     const lines =
       language === 'ml'
         ? [
-            `ബസ് ഫൈൻഡർ — ബസ് സമയം`,
+            `നെക്സ്റ്റ് ബസ് — ബസ് സമയം`,
             `ദിശ: ${directionLabel}`,
             `ബസ്: ${busName}`,
             `സമയം: ${displayTime}`,
             ...(note ? [note] : []),
           ]
         : [
-            `BUS FINDER — Bus Timing`,
+            `NextBus — Bus Timing`,
             `Direction: ${directionLabel}`,
             `Bus: ${busName}`,
             `Time: ${displayTime}`,
@@ -67,12 +67,12 @@ export class WhatsAppShareService {
     const header =
       language === 'ml'
         ? [
-            `ബസ് ഫൈൻഡർ — ${directionLabel}`,
+            `നെക്സ്റ്റ് ബസ് — ${directionLabel}`,
             `സമയക്രമം: ${filterLabel} (${schedules.length} ബസുകൾ)`,
             `------------------`,
           ]
         : [
-            `BUS FINDER — ${directionLabel}`,
+            `NextBus — ${directionLabel}`,
             `Filter: ${filterLabel} (${schedules.length} buses)`,
             `------------------`,
           ];
@@ -119,7 +119,7 @@ export class WhatsAppShareService {
       : '';
 
     if (language === 'ml') {
-      const lines = ['ബസ് ഫൈൻഡർ — സമയമാറ്റം അറിയിക്കുന്നു'];
+      const lines = ['നെക്സ്റ്റ് ബസ് — സമയമാറ്റം അറിയിക്കുന്നു'];
       if (directionLabel) lines.push(`ദിശ: ${directionLabel}`);
       if (schedule) {
         const busName = schedule.bus_name_ml || schedule.bus_name_en || schedule.raw_poster_text;
@@ -132,7 +132,7 @@ export class WhatsAppShareService {
       return lines.join('\n');
     }
 
-    const lines = ['BUS FINDER — Timing Change Report'];
+    const lines = ['NextBus — Timing Change Report'];
     if (directionLabel) lines.push(`Direction: ${directionLabel}`);
     if (schedule) {
       const busName = schedule.bus_name_en || schedule.bus_name_ml || schedule.raw_poster_text;

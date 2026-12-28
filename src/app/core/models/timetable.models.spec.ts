@@ -50,11 +50,11 @@ describe('Source Poster Constraints, Seed Data & Bilingual Service', () => {
     const service = TestBed.inject(LanguageService);
 
     service.setLanguage('en');
-    expect(service.t().appName).toBe('BUS FINDER');
+    expect(service.t().appName).toBe('NextBus');
     expect(service.pick('Wandoor', 'വണ്ടൂർ')).toBe('Wandoor');
 
     service.setLanguage('ml');
-    expect(service.t().appName).toBe('ബസ് ഫൈൻഡർ');
+    expect(service.t().appName).toBe('നെക്സ്റ്റ് ബസ്');
     expect(service.pick('Wandoor', 'വണ്ടൂർ')).toBe('വണ്ടൂർ');
   });
 });
