@@ -69,21 +69,27 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
       @if (viewMode.isMobileView()) {
         <!-- DEDICATED MOBILE APP HOME VIEW -->
         <div class="flex min-h-full w-full max-w-full min-w-0 flex-col overflow-x-hidden">
-          <!-- Mobile Top Bus Visual Showcase (unobstructed BISMILLAH bus) -->
+          <!-- Mobile Top Bus Visual Showcase (100% unobstructed BISMILLAH bus on all phones) -->
           <section class="w-full min-w-0 px-4 pt-3.5">
-            <div
-              class="relative flex h-[182px] w-full flex-col justify-end overflow-hidden rounded-[20px] border border-[#D5E3E4] bg-cover bg-[position:70%_center] p-4 shadow-md"
-              style="background-image: linear-gradient(180deg, rgba(11, 59, 60, 0.08) 0%, rgba(11, 59, 60, 0.35) 52%, rgba(11, 59, 60, 0.94) 100%), url('assets/images/bus-hero-bg.jpg');"
-            >
-              <span class="mb-1.5 inline-flex w-fit items-center rounded-full bg-[#EA580C] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-white shadow-xs">
-                {{ lang.t().home.heroEyebrow }}
-              </span>
-              <h1 class="m-0 text-[20px] font-bold leading-[1.25] text-white drop-shadow-xs">
-                {{ lang.t().home.welcomeMalayalam }}
-              </h1>
-              <p class="mt-0.5 text-[12px] font-medium text-amber-100">
-                {{ lang.t().home.heroTitle }}
-              </p>
+            <div class="w-full overflow-hidden rounded-[20px] border border-[#D5E3E4] bg-[#0B3B3C] shadow-md">
+              <div class="relative aspect-[16/9] w-full overflow-hidden bg-[#0B3B3C]">
+                <img
+                  src="assets/images/bus-hero-bg.jpg?v=2"
+                  alt="BISMILLAH Bus — വണ്ടൂർ | കാരാട് സ്കൂൾ പടി"
+                  class="block h-full w-full object-cover object-center"
+                />
+              </div>
+              <div class="bg-gradient-to-r from-[#0B3B3C] to-[#0F5257] px-4 py-3 text-white">
+                <span class="mb-1 inline-flex w-fit items-center rounded-full bg-[#EA580C] px-2.5 py-0.5 text-[9px] font-bold tracking-wider text-white shadow-xs">
+                  {{ lang.t().home.heroEyebrow }}
+                </span>
+                <h1 class="m-0 text-[18px] font-bold leading-[1.3] text-white sm:text-[20px]">
+                  {{ lang.t().home.welcomeMalayalam }}
+                </h1>
+                <p class="mt-0.5 text-[11px] font-medium text-teal-100 sm:text-[12px]">
+                  {{ lang.t().home.heroTitle }}
+                </p>
+              </div>
             </div>
           </section>
 
@@ -236,7 +242,7 @@ import { PageHeaderComponent } from '../../shared/components/page-header.compone
                     class="bf-glass-card flex min-w-0 flex-col items-start gap-1.5 rounded-[14px] border border-[#D5E3E4] p-3 text-left transition active:scale-[0.98]"
                   >
                     <span
-                      class="max-w-full truncate rounded-full px-2 py-0.5 text-[9px] font-bold"
+                      class="max-w-full rounded-full px-2 py-0.5 text-[10px] font-bold leading-snug"
                       [class]="routeTheme(entry.direction.id).pillBgClass + ' ' + routeTheme(entry.direction.id).pillTextClass"
                     >
                       {{ lang.pick(entry.direction.direction_label_en, entry.direction.direction_label_ml) }}

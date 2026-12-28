@@ -156,7 +156,9 @@ import { ViewModeService } from '../../core/services/view-mode.service';
             (click)="lang.toggleLanguage()"
             [attr.aria-label]="lang.t().lang.toggleLabel"
             class="min-h-[32px] font-semibold"
-            style="--border-color: #0F766E; --color: #0B3B3C; --border-radius: 9999px; --padding-start: 8px; --padding-end: 8px;"
+            [style.--border-color]="theme.isDark() ? '#2DD4BF' : '#0F766E'"
+            [style.--color]="theme.isDark() ? '#E6F4F1' : '#0B3B3C'"
+            style="--border-radius: 9999px; --padding-start: 8px; --padding-end: 8px;"
           >
             <ion-icon slot="start" name="language-outline" class="hidden sm:inline-block" />
             <span class="text-[11px]">
