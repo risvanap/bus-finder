@@ -300,7 +300,7 @@ export const TRANSLATIONS: Record<AppLanguage, AppTranslation> = {
     },
     home: {
       heroEyebrow: 'LOCAL BUS TIMETABLES',
-      welcomeMalayalam: 'നെക്സ്റ്റ് ബസിലേക്ക് സ്വാഗതം',
+      welcomeMalayalam: 'Welcome to NextBus',
       heroTitle: 'Find your bus. Know when it leaves.',
       heroSubtitle:
         'Search by bus name or browse one of four local bus directions.',
